@@ -2,6 +2,7 @@
 // Output from each is labeled; Ctrl+C stops both.
 
 import { spawn } from 'node:child_process';
+import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,9 +10,34 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 const services = [
-  { name: 'backend', dir: 'backend', color: '\x1b[35m' },
-  { name: 'website', dir: 'website', color: '\x1b[32m' },
+  { name: 'backend', dir: 'backend', color: '\x1b[35m', port: 3000 },
+  { name: 'website', dir: 'website', color: '\x1b[32m', port: 3123 },
 ];
+
+function portInUse(port) {
+  return new Promise((resolve) => {
+    const tester = net
+      .createServer()
+      .once('error', (error) => resolve(error.code === 'EADDRINUSE'))
+      .once('listening', () => tester.close(() => resolve(false)))
+      .listen(port);
+  });
+}
+
+// Stop early with a clear message if something is already using our ports —
+// usually Noah's Ark already running in another terminal.
+const busy = [];
+for (const service of services) {
+  if (await portInUse(service.port)) busy.push(service);
+}
+if (busy.length > 0) {
+  console.error(`\n\x1b[31mCan't start: port${busy.length > 1 ? 's' : ''} ${busy.map((s) => s.port).join(' and ')} already in use.\x1b[0m`);
+  console.error('Noah’s Ark is probably already running in another terminal.');
+  console.error('  • Open http://localhost:3123 to use the one that’s running, or');
+  console.error('  • press Ctrl+C in that other terminal, then run `npm run dev` again.');
+  console.error(`To see what's using a port: lsof -i :${busy[0].port}\n`);
+  process.exit(1);
+}
 
 const children = [];
 let shuttingDown = false;
