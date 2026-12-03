@@ -31,6 +31,12 @@ db.exec('PRAGMA journal_mode = DELETE;');
 db.exec('PRAGMA locking_mode = EXCLUSIVE;');
 
 const SCHEMA = `
+CREATE TABLE IF NOT EXISTS settings (
+  key        TEXT PRIMARY KEY,
+  value      TEXT NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
 CREATE TABLE IF NOT EXISTS users (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
   username      TEXT NOT NULL UNIQUE,
@@ -68,6 +74,7 @@ CREATE TABLE IF NOT EXISTS animals (
                 ),
   description   TEXT,
   photo_url     TEXT,
+  adoption_fee  REAL,
   intake_date   TEXT,
   created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   updated_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
@@ -139,8 +146,19 @@ CREATE INDEX IF NOT EXISTS idx_applications_status ON adoption_applications(stat
 CREATE INDEX IF NOT EXISTS idx_adoptions_person ON adoptions(person_id);
 `;
 
+// Columns added after a database may already exist. CREATE TABLE IF NOT EXISTS
+// skips existing tables, so each one is added here when it's missing.
+const ADDED_COLUMNS = [{ table: 'animals', column: 'adoption_fee', type: 'REAL' }];
+
 export function initSchema() {
   db.exec(SCHEMA);
+
+  for (const { table, column, type } of ADDED_COLUMNS) {
+    const existing = db.prepare(`PRAGMA table_info(${table})`).all().map((row) => row.name);
+    if (!existing.includes(column)) {
+      db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+    }
+  }
 }
 
 initSchema();

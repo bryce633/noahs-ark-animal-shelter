@@ -42,7 +42,7 @@ export default function StoriesPage() {
               <Image src="/images/cat.png" alt="Luna the calico cat" fill sizes="(max-width: 760px) 100vw, 420px" />
             </div>
             <div className={styles.featuredBody}>
-              <span className="badge badgeGreen">❤ ADOPTED</span>
+              <span className="badge badgeGreen">ADOPTED</span>
               <h3 className={styles.featuredTitle}>Luna&apos;s Second Chance</h3>
               <p>
                 Luna came to us shy and underweight. After weeks of care and patience from our volunteers, she

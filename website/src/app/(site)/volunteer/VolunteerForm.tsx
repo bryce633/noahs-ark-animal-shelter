@@ -5,7 +5,7 @@ import SubmitForm, { CheckGroup } from '@/components/SubmitForm';
 export default function VolunteerForm() {
   return (
     <SubmitForm
-      successTitle="Thank you for volunteering! 🐾"
+      successTitle="Thank you for volunteering!"
       successMessage="We've received your application. Someone from Noah's Ark will reach out soon about getting started."
     >
       <p className="formHeading">1. Contact Information</p>

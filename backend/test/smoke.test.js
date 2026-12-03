@@ -12,6 +12,7 @@ import path from 'node:path';
 
 const tempDir = mkdtempSync(path.join(tmpdir(), 'adoption-center-test-'));
 process.env.DATABASE_PATH = path.join(tempDir, 'test.sqlite');
+process.env.UPLOADS_DIR = path.join(tempDir, 'uploads');
 process.env.AUTH_SECRET = 'test-secret';
 process.env.AUTH_TOKEN_TTL_SECONDS = '3600';
 
@@ -241,4 +242,112 @@ test('the public animals route lists only available animals, without login or pr
 test('the public animals route hides animals that are not available', async () => {
   const { status } = await api('GET', `/api/public/animals/${animalId}`);
   assert.equal(status, 404);
+});
+
+// A real 1x1 PNG.
+const tinyPng = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+  'base64'
+);
+
+async function upload(id, body, contentType, token) {
+  const res = await fetch(`${baseUrl}/api/animals/${id}/photo`, {
+    method: 'POST',
+    headers: { 'Content-Type': contentType, ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body,
+  });
+  const text = await res.text();
+  return { status: res.status, json: text ? JSON.parse(text) : undefined };
+}
+
+test('uploading, serving, and removing an animal photo', async () => {
+  const created = await api('POST', '/api/animals', {
+    token: adminToken,
+    body: { name: 'Pixel', species: 'CAT', status: 'AVAILABLE' },
+  });
+  const id = created.json.animal.id;
+
+  const unauthenticated = await upload(id, tinyPng, 'image/png');
+  assert.equal(unauthenticated.status, 401);
+
+  const notAnImage = await upload(id, Buffer.from('not really a picture'), 'image/png', adminToken);
+  assert.equal(notAnImage.status, 415);
+
+  const uploaded = await upload(id, tinyPng, 'image/png', adminToken);
+  assert.equal(uploaded.status, 200);
+  const photoUrl = uploaded.json.animal.photo_url;
+  assert.match(photoUrl, /^\/uploads\/\d+-\d+\.png$/);
+
+  const served = await fetch(`${baseUrl}${photoUrl}`);
+  assert.equal(served.status, 200);
+  assert.equal(served.headers.get('content-type'), 'image/png');
+  assert.ok(Buffer.from(await served.arrayBuffer()).equals(tinyPng));
+
+  const publicList = await api('GET', '/api/public/animals');
+  assert.equal(publicList.json.animals.find((a) => a.id === id).photo_url, photoUrl);
+
+  const removed = await api('DELETE', `/api/animals/${id}/photo`, { token: adminToken });
+  assert.equal(removed.status, 200);
+  assert.equal(removed.json.animal.photo_url, null);
+  assert.equal((await fetch(`${baseUrl}${photoUrl}`)).status, 404);
+});
+
+test('photo file names that try to leave the uploads folder are refused', async () => {
+  const res = await fetch(`${baseUrl}/uploads/..%2F..%2Fpackage.json`);
+  assert.equal(res.status, 404);
+});
+
+test('an adoption fee can be set, shown publicly, and cleared', async () => {
+  const created = await api('POST', '/api/animals', {
+    token: adminToken,
+    body: { name: 'Penny', species: 'DOG', status: 'AVAILABLE', adoptionFee: 125 },
+  });
+  assert.equal(created.status, 201);
+  assert.equal(created.json.animal.adoption_fee, 125);
+  const id = created.json.animal.id;
+
+  const publicList = await api('GET', '/api/public/animals');
+  assert.equal(publicList.json.animals.find((a) => a.id === id).adoption_fee, 125);
+
+  const negative = await api('PATCH', `/api/animals/${id}`, { token: adminToken, body: { adoptionFee: -5 } });
+  assert.equal(negative.status, 422);
+
+  const cleared = await api('PATCH', `/api/animals/${id}`, { token: adminToken, body: { adoptionFee: null } });
+  assert.equal(cleared.status, 200);
+  assert.equal(cleared.json.animal.adoption_fee, null);
+});
+
+test('the fee schedule starts with placeholder prices and can be updated by the admin', async () => {
+  const initial = await api('GET', '/api/public/fees');
+  assert.equal(initial.status, 200);
+  assert.equal(initial.json.feeSchedule.dog.adult, 175);
+
+  const schedule = {
+    dog: { young: 300, adult: 200, senior: 80, youngUnderMonths: 6, seriorFromYears: 0, seniorFromYears: 8 },
+    cat: { young: 120, adult: 90, senior: 40, youngUnderMonths: 12, seniorFromYears: 11 },
+    other: 25,
+  };
+
+  const unauthenticated = await api('PUT', '/api/fees', { body: schedule });
+  assert.equal(unauthenticated.status, 401);
+
+  const saved = await api('PUT', '/api/fees', { token: adminToken, body: schedule });
+  assert.equal(saved.status, 200);
+  assert.equal(saved.json.feeSchedule.dog.adult, 200);
+  assert.equal(saved.json.feeSchedule.dog.seriorFromYears, undefined); // unknown keys are dropped
+
+  const publicView = await api('GET', '/api/public/fees');
+  assert.deepEqual(publicView.json.feeSchedule, saved.json.feeSchedule);
+
+  const badPrice = await api('PUT', '/api/fees', {
+    token: adminToken,
+    body: { ...schedule, cat: { ...schedule.cat, adult: -1 } },
+  });
+  assert.equal(badPrice.status, 422);
+
+  const badAges = await api('PUT', '/api/fees', {
+    token: adminToken,
+    body: { ...schedule, dog: { ...schedule.dog, youngUnderMonths: 24, seniorFromYears: 1 } },
+  });
+  assert.equal(badAges.status, 422);
 });

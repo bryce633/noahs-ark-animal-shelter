@@ -22,9 +22,9 @@ export default function Footer() {
           </div>
           {/* Add the shelter's real social media links here */}
           <div className={styles.social}>
-            <a href="#" aria-label="Facebook">f</a>
-            <a href="#" aria-label="Instagram">📷</a>
-            <a href="#" aria-label="TikTok">♪</a>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
           </div>
         </div>
       </div>

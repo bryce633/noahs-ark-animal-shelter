@@ -12,6 +12,7 @@ next-env.d.ts
 # Local database (each developer gets their own from `npm run dev`)
 backend/data/*.sqlite
 backend/data/*.sqlite-journal
+backend/data/uploads/
 
 # Misc
 *.log

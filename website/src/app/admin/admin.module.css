@@ -249,6 +249,93 @@
   margin-top: 10px;
 }
 
+.feeInput {
+  max-width: 200px;
+}
+
+.intro {
+  max-width: 760px;
+  margin-bottom: 20px;
+}
+
+.specialTag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #e7f3e6;
+  color: #24521f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.feeFieldset {
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 20px 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feeLegend {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  padding: 0 6px;
+}
+
+.feeFields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .feeFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.photoButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.uploadButton {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* The real file picker is hidden; its label is the visible button. */
+.uploadButton:focus-within {
+  outline: 3px solid var(--light-btn-stroke);
+  outline-offset: 2px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.photoError {
+  margin-top: 8px;
+  background: #fdecea;
+  color: #8a1c12;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
 .hint {
   font-size: 14px;
   font-weight: 400;

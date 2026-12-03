@@ -178,3 +178,86 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ---------- Adoption fees ---------- */
+
+.feeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.feeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feeTitle {
+  font-size: 24px;
+  color: var(--navy);
+}
+
+.feeList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.feeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.feeRow:last-child {
+  border-bottom: none;
+}
+
+.feeName {
+  display: block;
+  font-weight: 700;
+}
+
+.feeAge {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.feeAmount {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--brown);
+  white-space: nowrap;
+}
+
+.feeOther {
+  text-align: center;
+  font-size: 19px;
+  margin-top: 24px;
+}
+
+.feeNote {
+  text-align: center;
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 720px;
+  margin: 8px auto 0;
+}
+
+.feeNoteGreen {
+  color: var(--green);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .feeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

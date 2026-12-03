@@ -10,6 +10,8 @@ import { applicationsRouter } from './routes/applications.js';
 import { adoptionsRouter } from './routes/adoptions.js';
 import { dashboardRouter } from './routes/dashboard.js';
 import { publicRouter } from './routes/public.js';
+import { photosRouter } from './routes/photos.js';
+import { feesRouter } from './routes/fees.js';
 
 const router = new Router();
 router.use('', authRouter);
@@ -20,6 +22,8 @@ router.use('', applicationsRouter);
 router.use('', adoptionsRouter);
 router.use('', dashboardRouter);
 router.use('', publicRouter);
+router.use('', photosRouter);
+router.use('', feesRouter);
 
 router.get('/api/health', async (req, res, ctx) => {
   ctx.sendJson(200, { status: 'ok', time: new Date().toISOString() });
@@ -27,7 +31,7 @@ router.get('/api/health', async (req, res, ctx) => {
 
 function applyCors(req, res) {
   res.setHeader('Access-Control-Allow-Origin', config.corsOrigin);
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   res.setHeader('Access-Control-Max-Age', '86400');
 }

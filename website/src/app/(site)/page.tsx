@@ -82,9 +82,9 @@ export default async function HomePage() {
         <div className={`container ${styles.wide}`}>
           <h2 className="sectionTitle">How You Can Help</h2>
           <div className={`grid3 ${styles.bigGrid}`}>
-            <InfoCard large icon="🏠" title="Adopt" body="Give a dog or cat a forever home. Apply online in minutes." />
-            <InfoCard large icon="🙋" title="Volunteer" body="Walk dogs, socialize cats, and help at events." />
-            <InfoCard large icon="💛" title="Donate" body="Help us open our doors and care for animals in need." />
+            <InfoCard large title="Adopt" body="Give a dog or cat a forever home. Apply online in minutes." />
+            <InfoCard large title="Volunteer" body="Walk dogs, socialize cats, and help at events." />
+            <InfoCard large title="Donate" body="Help us open our doors and care for animals in need." />
           </div>
         </div>
       </section>

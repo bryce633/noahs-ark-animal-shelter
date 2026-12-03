@@ -46,6 +46,9 @@ export const config = {
   databasePath: process.env.DATABASE_PATH
     ? path.resolve(rootDir, process.env.DATABASE_PATH)
     : path.join(rootDir, 'data', 'shelter.sqlite'),
+  uploadsDir: process.env.UPLOADS_DIR
+    ? path.resolve(rootDir, process.env.UPLOADS_DIR)
+    : path.join(rootDir, 'data', 'uploads'),
   authSecret: process.env.AUTH_SECRET || 'dev-only-secret-change-me',
   authTokenTtlSeconds: Number(process.env.AUTH_TOKEN_TTL_SECONDS) || 43200,
   corsOrigin: process.env.CORS_ORIGIN || '*',

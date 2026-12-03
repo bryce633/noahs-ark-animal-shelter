@@ -1,6 +1,10 @@
 /* ---------- Pet card ---------- */
 
+/* Every pet card is the same height: the name is 1 line, the details 2 lines
+   and the description 3 lines plus a "View more" line, whatever they hold. */
 .petCard {
+  position: relative; /* the "View more" panel covers the card */
+  min-width: 0; /* a long one-line name can't stretch the card */
   background: var(--brown);
   color: var(--white);
   border-radius: var(--radius);
@@ -9,6 +13,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  line-height: 1.5;
 }
 
 .petPhoto {
@@ -22,19 +27,138 @@
   object-fit: cover;
 }
 
+/* Adoption fee tag in the photo's top-right corner. */
+.priceTag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 10px;
+  padding: 6px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.priceAmount {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.priceLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brown);
+}
+
+/* A pet's own price (e.g. a reduced or waived fee) stands out in green. */
+.priceSpecial {
+  background: var(--green);
+  color: var(--white);
+}
+
+.priceSpecial .priceLabel {
+  color: var(--white);
+}
+
+.petLarge .priceAmount {
+  font-size: 26px;
+}
+
+.petLarge .priceLabel {
+  font-size: 12px;
+}
+
 .petName {
   font-size: 26px;
+  line-height: 1.25;
   margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .petDetails {
   font-weight: 600;
   font-size: 17px;
+  height: 3em; /* 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .petDescription {
   font-size: 17px;
+  height: 4.5em; /* 3 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Bottom row: Meet Me, plus "View more" at the bottom right when the
+   description is cut off. */
+.cardFooter {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.cardFooter .cardButton {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+  padding-left: 12px;
+  padding-right: 12px;
+  white-space: nowrap;
+}
+
+.viewMore {
+  flex: none;
+  padding: 10px 16px; /* 2px less than Meet Me, to make room for the border */
+  white-space: nowrap;
+  border: 2px solid var(--white);
+}
+
+.viewMore:focus-visible {
+  outline: 3px solid var(--light-btn-stroke);
+  outline-offset: 2px;
+}
+
+/* Full description shown over the card, so the card never changes height. */
+.descPanel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--brown);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.descPanelTitle {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.descPanelText {
+  font-size: 17px;
   flex-grow: 1;
+}
+
+.descPanel .cardButton {
+  margin-top: 0;
 }
 
 .cardButton {
@@ -53,8 +177,33 @@
 }
 
 .petLarge .petDetails,
-.petLarge .petDescription {
+.petLarge .petDescription,
+.petLarge .descPanelText {
   font-size: 19px;
+}
+
+.petLarge .viewMore {
+  font-size: 20px;
+  padding: 12px 20px;
+}
+
+.petLarge .cardFooter .cardButton {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Three narrower big cards per row: smaller buttons so both fit side by side. */
+@media (max-width: 1150px) and (min-width: 761px) {
+  .petLarge .cardFooter .cardButton,
+  .petLarge .viewMore {
+    font-size: 17px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+.petLarge .descPanelTitle {
+  font-size: 26px;
 }
 
 .petLarge .cardButton {
@@ -68,7 +217,8 @@
   }
 
   .petLarge .petDetails,
-  .petLarge .petDescription {
+  .petLarge .petDescription,
+  .petLarge .descPanelText {
     font-size: 17px;
   }
 }
@@ -87,16 +237,6 @@
   font-size: 17px;
 }
 
-.infoIcon {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-}
 
 .infoTitle {
   font-size: 24px;
@@ -109,12 +249,6 @@
   font-size: 21px;
 }
 
-.infoLarge .infoIcon {
-  width: 80px;
-  height: 80px;
-  font-size: 40px;
-}
-
 .infoLarge .infoTitle {
   font-size: 32px;
 }
@@ -123,12 +257,6 @@
   .infoLarge {
     padding: 24px 20px;
     font-size: 18px;
-  }
-
-  .infoLarge .infoIcon {
-    width: 64px;
-    height: 64px;
-    font-size: 32px;
   }
 
   .infoLarge .infoTitle {

@@ -9,19 +9,16 @@ const FILTERS: { label: string; value: Species | 'all' }[] = [
   { label: 'All Pets', value: 'all' },
   { label: 'Dogs', value: 'dog' },
   { label: 'Cats', value: 'cat' },
-  { label: 'Other', value: 'other' },
 ];
 
 export default function PetBrowser({ pets }: { pets: Pet[] }) {
   const [filter, setFilter] = useState<Species | 'all'>('all');
   const shown = filter === 'all' ? pets : pets.filter((pet) => pet.species === filter);
-  // Only offer the "Other" tab when there are rabbits, birds, etc. available.
-  const filters = FILTERS.filter((option) => option.value !== 'other' || pets.some((pet) => pet.species === 'other'));
 
   return (
     <>
       <div className={styles.tabs} role="group" aria-label="Filter pets">
-        {filters.map((option) => (
+        {FILTERS.map((option) => (
           <button
             key={option.value}
             type="button"

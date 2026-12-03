@@ -29,6 +29,12 @@ export function readJsonBody(req) {
       return;
     }
 
+    // Image uploads are read as raw bytes by their own route (readRawBody).
+    if (contentType.startsWith('image/')) {
+      resolve(undefined);
+      return;
+    }
+
     const chunks = [];
     let totalBytes = 0;
 
@@ -70,6 +76,26 @@ export function readJsonBody(req) {
   });
 }
 
+// Reads a non-JSON request body (e.g. an uploaded photo) as a Buffer.
+export function readRawBody(req, maxBytes) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let totalBytes = 0;
+
+    req.on('data', (chunk) => {
+      totalBytes += chunk.length;
+      if (totalBytes > maxBytes) {
+        reject(new HttpError(413, `File too large (max ${Math.round(maxBytes / 1024 / 1024)}MB)`));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+
 // Converts a path pattern like '/api/animals/:id/medical' into a regex plus
 // the ordered list of param names it captures.
 function compilePattern(pattern) {
@@ -105,6 +131,10 @@ export class Router {
 
   post(pattern, ...handlers) {
     return this.#add('POST', pattern, ...handlers);
+  }
+
+  put(pattern, ...handlers) {
+    return this.#add('PUT', pattern, ...handlers);
   }
 
   patch(pattern, ...handlers) {

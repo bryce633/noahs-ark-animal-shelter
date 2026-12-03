@@ -6,12 +6,12 @@ import VolunteerForm from './VolunteerForm';
 export const metadata: Metadata = { title: 'Volunteer' };
 
 const WAYS = [
-  { icon: '🐾', title: 'Animal Care', body: 'Walk dogs, socialize cats, and help with feeding and enrichment.' },
-  { icon: '🧽', title: 'Cleaning', body: 'Keep kennels, cat rooms, and play areas clean, safe, and comfortable.' },
-  { icon: '💰', title: 'Fundraising', body: 'Help us raise money and find founding sponsors for the shelter.' },
-  { icon: '🎪', title: 'Events', body: 'Set up, run booths, and spread the word at adoption events and fundraisers.' },
-  { icon: '🚗', title: 'Transport', body: 'Drive animals to vet visits, grooming appointments, and adoption events.' },
-  { icon: '💡', title: 'Other Skills', body: "Photography, social media, carpentry, office help — tell us what you're good at!" },
+  { title: 'Animal Care', body: 'Walk dogs, socialize cats, and help with feeding and enrichment.' },
+  { title: 'Cleaning', body: 'Keep kennels, cat rooms, and play areas clean, safe, and comfortable.' },
+  { title: 'Fundraising', body: 'Help us raise money and find founding sponsors for the shelter.' },
+  { title: 'Events', body: 'Set up, run booths, and spread the word at adoption events and fundraisers.' },
+  { title: 'Transport', body: 'Drive animals to vet visits, grooming appointments, and adoption events.' },
+  { title: 'Other Skills', body: "Photography, social media, carpentry, office help — tell us what you're good at!" },
 ];
 
 export default function VolunteerPage() {

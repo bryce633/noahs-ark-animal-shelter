@@ -5,7 +5,7 @@ import SubmitForm from '@/components/SubmitForm';
 export default function ContactForm() {
   return (
     <SubmitForm
-      successTitle="Message sent! 🐾"
+      successTitle="Message sent!"
       successMessage="Thanks for reaching out. We'll get back to you as soon as we can."
     >
       <div className="fieldRow">

@@ -46,7 +46,7 @@ export default function DonationBox() {
       </a>
 
       <p className={styles.fineprint}>
-        🔒 Secure payments processed by Givebutter. Noah&apos;s Ark Animal Shelter is a 501(c)(3) nonprofit — your gift
+        Secure payments processed by Givebutter. Noah&apos;s Ark Animal Shelter is a 501(c)(3) nonprofit — your gift
         is tax-deductible to the extent allowed by law.
       </p>
     </div>

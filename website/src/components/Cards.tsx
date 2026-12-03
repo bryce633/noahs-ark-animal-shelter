@@ -2,6 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Pet } from '@/lib/pets';
 import { formatMoney } from '@/data/campaigns';
+import { formatFee } from '@/lib/fees';
+import PetDescription from './PetDescription';
 import styles from './Cards.module.css';
 
 export function PetCard({ pet, large = false }: { pet: Pet; large?: boolean }) {
@@ -13,27 +15,35 @@ export function PetCard({ pet, large = false }: { pet: Pet; large?: boolean }) {
           alt={`${pet.name} the ${pet.species === 'other' ? 'pet' : pet.species}`}
           fill
           sizes="(max-width: 600px) 100vw, 300px"
-          unoptimized={pet.image.startsWith('http')}
+          unoptimized={pet.image.startsWith('http') || pet.image.startsWith('/uploads/')}
         />
+        {pet.fee && (
+          <p className={`${styles.priceTag} ${pet.fee.special ? styles.priceSpecial : ''}`}>
+            <span className={styles.priceAmount}>{pet.fee.amount === 0 ? 'Free' : formatFee(pet.fee.amount)}</span>
+            <span className={styles.priceLabel}>
+              {pet.fee.amount === 0 ? 'fee waived' : pet.fee.special ? 'price' : 'adoption fee'}
+            </span>
+          </p>
+        )}
       </div>
-      <h3 className={styles.petName}>{pet.name}</h3>
-      {pet.details && <p className={styles.petDetails}>{pet.details}</p>}
-      <p className={styles.petDescription}>{pet.description}</p>
-      <Link href={`/adopt?apply=${pet.id}#apply`} className={`btn btnWhite ${styles.cardButton}`}>
-        Meet Me
-      </Link>
+      <h3 className={styles.petName} title={pet.name}>
+        {pet.name}
+      </h3>
+      <p className={styles.petDetails}>{pet.details}</p>
+      <PetDescription name={pet.name} text={pet.description}>
+        <Link href={`/adopt?apply=${pet.id}#apply`} className={`btn btnWhite ${styles.cardButton}`}>
+          Meet Me
+        </Link>
+      </PetDescription>
     </article>
   );
 }
 
-type InfoCardProps = { icon: string; title: string; body: string; large?: boolean };
+type InfoCardProps = { title: string; body: string; large?: boolean };
 
-export function InfoCard({ icon, title, body, large = false }: InfoCardProps) {
+export function InfoCard({ title, body, large = false }: InfoCardProps) {
   return (
     <article className={`${styles.infoCard} ${large ? styles.infoLarge : ''}`}>
-      <span className={styles.infoIcon} aria-hidden="true">
-        {icon}
-      </span>
       <h3 className={styles.infoTitle}>{title}</h3>
       <p>{body}</p>
     </article>
@@ -100,7 +110,7 @@ export function StoryCard({ name, home, quote, image }: StoryCardProps) {
         <Image src={image} alt={name} fill sizes="(max-width: 600px) 100vw, 320px" />
       </div>
       <div className={styles.cardBody}>
-        <span className="badge badgeGreen">❤ ADOPTED</span>
+        <span className="badge badgeGreen">ADOPTED</span>
         <h3 className={styles.cardTitle}>{name}</h3>
         <p className={styles.storyHome}>{home}</p>
         <p className={styles.quote}>“{quote}”</p>

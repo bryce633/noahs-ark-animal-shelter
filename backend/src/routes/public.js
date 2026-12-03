@@ -8,7 +8,7 @@ import { db } from '../db.js';
 export const publicRouter = new Router();
 
 const PUBLIC_COLUMNS = `id, name, species, breed, sex, birth_date, is_age_estimated,
-  color, description, photo_url, intake_date`;
+  color, description, photo_url, adoption_fee, intake_date`;
 
 const SPECIES_VALUES = ['DOG', 'CAT', 'RABBIT', 'BIRD', 'REPTILE', 'SMALL_MAMMAL', 'OTHER'];
 

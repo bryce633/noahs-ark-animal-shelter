@@ -24,12 +24,12 @@ const BOARDING = [
 ];
 
 const INCLUDES = [
-  { icon: '🧹', title: 'Clean Kennels', body: 'Cleaned and sanitized every day.' },
-  { icon: '🦮', title: 'Daily Walks', body: 'Fresh air and exercise for dogs.' },
-  { icon: '🍽️', title: "Your Pet's Food", body: 'Bring their food to avoid upset tummies.' },
-  { icon: '💊', title: 'Medications', body: 'Given on schedule at no extra charge.' },
-  { icon: '❤️', title: 'Love & Attention', body: 'Playtime and cuddles every day.' },
-  { icon: '📱', title: 'Photo Updates', body: 'Get pictures of your pet on request.' },
+  { title: 'Clean Kennels', body: 'Cleaned and sanitized every day.' },
+  { title: 'Daily Walks', body: 'Fresh air and exercise for dogs.' },
+  { title: "Your Pet's Food", body: 'Bring their food to avoid upset tummies.' },
+  { title: 'Medications', body: 'Given on schedule at no extra charge.' },
+  { title: 'Love & Attention', body: 'Playtime and cuddles every day.' },
+  { title: 'Photo Updates', body: 'Get pictures of your pet on request.' },
 ];
 
 type Service = { name: string; description: string; price: string };
@@ -65,7 +65,7 @@ export default function GroomingBoardingPage() {
             <Image src="/images/dog.png" alt="A freshly groomed dog" fill sizes="(max-width: 760px) 100vw, 380px" />
           </div>
           <div className={styles.content}>
-            <h2 className={styles.title}>✂️ Grooming</h2>
+            <h2 className={styles.title}>Grooming</h2>
             <p>Gentle, professional grooming for dogs and cats of all sizes.</p>
             <PriceList services={GROOMING} />
             <p className={styles.note}>Prices vary by size, coat, and temperament.</p>
@@ -79,7 +79,7 @@ export default function GroomingBoardingPage() {
             <Image src="/images/cat.png" alt="A relaxed cat" fill sizes="(max-width: 760px) 100vw, 380px" />
           </div>
           <div className={styles.content}>
-            <h2 className={styles.title}>🏠 Boarding</h2>
+            <h2 className={styles.title}>Boarding</h2>
             <p>A safe, clean, and loving place for your pet to stay while you&apos;re away.</p>
             <PriceList services={BOARDING} />
             <p className={styles.note}>Holiday and extended stays: please call ahead to reserve.</p>
@@ -103,7 +103,7 @@ export default function GroomingBoardingPage() {
           <h2 className="sectionTitle">Before Your Visit</h2>
           <div className={styles.requirements}>
             <div className="whiteCard">
-              <h3 className={styles.reqTitle}>🐶 Dogs</h3>
+              <h3 className={styles.reqTitle}>Dogs</h3>
               <p className={styles.reqLabel}>Proof of current vaccines required:</p>
               <ul>
                 <li>Rabies</li>
@@ -113,7 +113,7 @@ export default function GroomingBoardingPage() {
               </ul>
             </div>
             <div className="whiteCard">
-              <h3 className={styles.reqTitle}>🐱 Cats</h3>
+              <h3 className={styles.reqTitle}>Cats</h3>
               <p className={styles.reqLabel}>Proof of current vaccines required:</p>
               <ul>
                 <li>Rabies</li>
@@ -131,7 +131,7 @@ export default function GroomingBoardingPage() {
           <h2 className={styles.bookTitle}>Ready to book?</h2>
           <p>Call us to schedule grooming or reserve a boarding stay.</p>
           <a href={SHELTER.phoneHref} className="btn btnLight">
-            📞 {SHELTER.phoneDisplay}
+            Call {SHELTER.phoneDisplay}
           </a>
         </div>
       </section>

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { adminFetch } from '@/lib/session';
-import { STATUS_OPTIONS, labelFor } from '@/lib/backend';
 import styles from './admin.module.css';
 
 export const metadata = { title: { absolute: 'Dashboard | Admin | Noah’s Ark' } };
@@ -9,7 +8,6 @@ type Stats = {
   animalsByStatus: { status: string; count: number }[];
   pendingApplications: number;
   adoptionsThisMonth: number;
-  recentIntakes: { id: number; name: string; species: string; status: string; intake_date: string }[];
 };
 
 export default async function AdminDashboard() {
@@ -50,22 +48,6 @@ export default async function AdminDashboard() {
               <span className={styles.statLabel}>Adoptions this month</span>
             </div>
           </div>
-
-          <section className={styles.panel}>
-            <h2 className={styles.panelTitle}>Recently arrived</h2>
-            {stats.recentIntakes.length === 0 ? (
-              <p className="muted">No intakes recorded yet.</p>
-            ) : (
-              <ul>
-                {stats.recentIntakes.map((animal) => (
-                  <li key={animal.id}>
-                    <Link href={`/admin/animals/${animal.id}`}>{animal.name}</Link> — {labelFor(STATUS_OPTIONS, animal.status)}
-                    , arrived {animal.intake_date}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
 
           <section className={styles.panel}>
             <h2 className={styles.panelTitle}>How the website works</h2>

@@ -38,8 +38,7 @@ export default function LocationPage() {
           <div className={`whiteCard ${styles.info}`}>
             <h2 className={styles.infoTitle}>{SHELTER.name}</h2>
             <div className={styles.infoRow}>
-              <span aria-hidden="true">📍</span>
-              <div>
+                            <div>
                 <p className={styles.infoLabel}>Address</p>
                 <p className={styles.infoValue}>
                   {SHELTER.street}
@@ -49,8 +48,7 @@ export default function LocationPage() {
               </div>
             </div>
             <div className={styles.infoRow}>
-              <span aria-hidden="true">📞</span>
-              <div>
+                            <div>
                 <p className={styles.infoLabel}>Phone</p>
                 <a href={SHELTER.phoneHref} className={styles.infoValue}>
                   {SHELTER.phoneDisplay}
@@ -58,8 +56,7 @@ export default function LocationPage() {
               </div>
             </div>
             <div className={styles.infoRow}>
-              <span aria-hidden="true">✉️</span>
-              <div>
+                            <div>
                 <p className={styles.infoLabel}>Email</p>
                 <a href={`mailto:${SHELTER.email}`} className={styles.infoValue}>
                   {SHELTER.email}
@@ -81,7 +78,7 @@ export default function LocationPage() {
       <section className="section sectionGray">
         <div className={`container ${styles.hoursTips}`}>
           <div className="whiteCard">
-            <h2 className={styles.cardTitle}>🕒 Hours</h2>
+            <h2 className={styles.cardTitle}>Hours</h2>
             <span className="badge">OPENING SOON</span>
             <ul className={styles.hours}>
               {HOURS.map((row) => (
@@ -94,7 +91,7 @@ export default function LocationPage() {
             <p className={styles.small}>Grooming and boarding drop-off by appointment.</p>
           </div>
           <div className="whiteCard">
-            <h2 className={styles.cardTitle}>🐾 Planning a Visit?</h2>
+            <h2 className={styles.cardTitle}>Planning a Visit?</h2>
             <ul className={styles.tips}>
               {TIPS.map((tip) => (
                 <li key={tip}>{tip}</li>

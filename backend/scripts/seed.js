@@ -102,7 +102,7 @@ function seedSampleData() {
   ).run(colby.lastInsertRowid);
 
   // Available animals, so the website's Adopt and Home pages have pets to show.
-  insertAnimal.run(
+  const daisy = insertAnimal.run(
     'Daisy',
     'DOG',
     'Lab mix',
@@ -114,7 +114,7 @@ function seedSampleData() {
     'Calm, sweet, and house-trained. Would love a big yard.',
     '2026-09-20'
   );
-  insertAnimal.run(
+  const milo = insertAnimal.run(
     'Milo',
     'CAT',
     'Domestic Shorthair',
@@ -126,6 +126,10 @@ function seedSampleData() {
     'Playful kitten full of energy. Loves toys and climbing.',
     '2026-10-05'
   );
+
+  const setFee = db.prepare('UPDATE animals SET adoption_fee = ? WHERE id = ?');
+  setFee.run(150, daisy.lastInsertRowid);
+  setFee.run(100, milo.lastInsertRowid);
 
   console.log(
     '[seed] Created sample animals (Colby, Luna, Daisy, Milo), an intake and medical history, a person, and a pending application.'

@@ -42,9 +42,9 @@ export default function DonatePage() {
         <div className="container">
           <h2 className="sectionTitle">Your Gift at Work</h2>
           <div className="grid3">
-            <InfoCard icon="🥣" title="$25" body="Feeds a shelter dog or cat for two weeks." />
-            <InfoCard icon="💉" title="$100" body="Covers vaccines and a vet exam for a new arrival." />
-            <InfoCard icon="✂️" title="$250" body="Pays for a spay or neuter surgery." />
+            <InfoCard title="$25" body="Feeds a shelter dog or cat for two weeks." />
+            <InfoCard title="$100" body="Covers vaccines and a vet exam for a new arrival." />
+            <InfoCard title="$250" body="Pays for a spay or neuter surgery." />
           </div>
         </div>
       </section>

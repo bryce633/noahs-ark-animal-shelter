@@ -10,6 +10,7 @@ import {
   parseId,
 } from '../lib/validate.js';
 import { db } from '../db.js';
+import { removeUploadedPhoto } from './photos.js';
 
 export const animalsRouter = new Router();
 
@@ -111,14 +112,15 @@ animalsRouter.post('/api/animals', requireAuth, async (req, res, ctx) => {
   const status = optionalEnum(ctx.body, 'status', STATUS_VALUES) || 'INTAKE';
   const description = optionalString(ctx.body, 'description', { maxLength: 4000 });
   const photoUrl = optionalString(ctx.body, 'photoUrl', { maxLength: 1000 });
+  const adoptionFee = optionalNumber(ctx.body, 'adoptionFee', { min: 0, max: 100000 });
   const intakeDate = optionalDate(ctx.body, 'intakeDate');
 
   const result = db
     .prepare(
       `INSERT INTO animals
         (name, species, breed, sex, birth_date, is_age_estimated, color, weight_lbs,
-         microchip_id, status, description, photo_url, intake_date)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+         microchip_id, status, description, photo_url, adoption_fee, intake_date)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       name,
@@ -133,6 +135,7 @@ animalsRouter.post('/api/animals', requireAuth, async (req, res, ctx) => {
       status,
       description ?? null,
       photoUrl ?? null,
+      adoptionFee ?? null,
       intakeDate ?? null
     );
 
@@ -174,6 +177,14 @@ animalsRouter.patch('/api/animals/:id', requireAuth, async (req, res, ctx) => {
   setIfPresent('status', optionalEnum(ctx.body, 'status', STATUS_VALUES));
   setIfPresent('description', optionalString(ctx.body, 'description', { maxLength: 4000 }));
   setIfPresent('photo_url', optionalString(ctx.body, 'photoUrl', { maxLength: 1000 }));
+  // adoptionFee: null (or '') clears the fee; a number sets it.
+  if (ctx.body && 'adoptionFee' in ctx.body) {
+    const fee = ctx.body.adoptionFee;
+    setIfPresent(
+      'adoption_fee',
+      fee === null || fee === '' ? null : optionalNumber(ctx.body, 'adoptionFee', { min: 0, max: 100000 })
+    );
+  }
   setIfPresent('intake_date', optionalDate(ctx.body, 'intakeDate'));
 
   if (fields.length === 0) {
@@ -192,8 +203,9 @@ animalsRouter.patch('/api/animals/:id', requireAuth, async (req, res, ctx) => {
 // DELETE /api/animals/:id (admin only — this is a destructive, permanent action)
 animalsRouter.delete('/api/animals/:id', requireAuth, requireAdmin, async (req, res, ctx) => {
   const id = parseId(ctx.params.id, 'animal id');
-  getAnimalOr404(id);
+  const animal = getAnimalOr404(id);
   db.prepare('DELETE FROM animals WHERE id = ?').run(id);
+  removeUploadedPhoto(animal.photo_url);
   ctx.sendJson(204, undefined);
 });
 

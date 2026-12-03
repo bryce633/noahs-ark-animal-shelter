@@ -27,7 +27,6 @@ export const STATUS_OPTIONS = [
   { value: 'FOSTERED', label: 'In foster care' },
   { value: 'ADOPTED', label: 'Adopted' },
   { value: 'RETURNED', label: 'Returned' },
-  { value: 'DECEASED', label: 'Deceased' },
 ];
 
 export function labelFor(options: { value: string; label: string }[], value: string | null) {
@@ -46,6 +45,7 @@ export type PublicAnimal = {
   color: string | null;
   description: string | null;
   photo_url: string | null;
+  adoption_fee: number | null;
   intake_date: string | null;
 };
 

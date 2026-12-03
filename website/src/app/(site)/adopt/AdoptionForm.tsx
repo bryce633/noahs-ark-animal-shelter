@@ -77,10 +77,13 @@ export default function AdoptionForm({ pets, today }: { pets: Pet[]; today: stri
   }
 
   const chosenPet = pets.find((pet) => String(pet.id) === choice);
+  // The chosen pet's fee (schedule or its own price); otherwise a shelter-wide
+  // fee from adoptionAgreement.ts, if one is set.
+  const fee = chosenPet?.fee?.amount ?? ADOPTION_FEE;
 
   return (
     <SubmitForm
-      successTitle="Thank you! 🐾"
+      successTitle="Thank you!"
       successMessage="We've received your signed adoption agreement. Someone from Noah's Ark will call you within a few days to set up a meet & greet."
     >
       <p className={styles.agreementHeader}>Noah&apos;s Ark Animal Shelter, Inc. — Adoption Agreement</p>
@@ -178,10 +181,11 @@ export default function AdoptionForm({ pets, today }: { pets: Pet[]; today: stri
         <p className={styles.agreementTitle}>3. Adoption Fee</p>
         <p>
           Adopter agrees to pay an adoption fee of{' '}
-          <strong>{ADOPTION_FEE !== null ? `$${ADOPTION_FEE.toFixed(2)}` : 'the amount the Shelter confirms for this animal'}</strong>
+          <strong>{fee !== null ? `$${fee.toFixed(2)}` : 'the amount the Shelter confirms for this animal'}</strong>
           , which is non-refundable. This fee helps to cover veterinary care, spay/neuter, vaccinations, food, shelter
           and rehabilitation.
         </p>
+        {fee !== null && <input type="hidden" name="adoptionFee" value={fee.toFixed(2)} />}
         <label className={`check ${styles.agreeCheck}`}>
           <input type="checkbox" name="agreeSection3" required />I agree to pay the non-refundable adoption fee.
         </label>

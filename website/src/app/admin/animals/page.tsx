@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { adminFetch } from '@/lib/session';
 import { SPECIES_OPTIONS, STATUS_OPTIONS, labelFor, type Animal } from '@/lib/backend';
+import { feeFor, formatFee } from '@/lib/fees';
+import { getFeeSchedule } from '@/lib/pets';
 import { setAnimalStatus } from '../actions';
 import styles from '../admin.module.css';
 
@@ -18,7 +20,7 @@ export default async function AdminAnimalsPage({
   searchParams: Promise<{ saved?: string; deleted?: string }>;
 }) {
   const { saved, deleted } = await searchParams;
-  const res = await adminFetch('/api/animals');
+  const [res, schedule] = await Promise.all([adminFetch('/api/animals'), getFeeSchedule()]);
   const animals: Animal[] = res.ok ? (await res.json()).animals : [];
 
   return (
@@ -46,6 +48,7 @@ export default async function AdminAnimalsPage({
               <th aria-label="Photo" />
               <th>Name</th>
               <th className={styles.hideSmall}>Species</th>
+              <th className={styles.hideSmall}>Fee</th>
               <th>Status</th>
               <th aria-label="Actions" />
             </tr>
@@ -63,6 +66,18 @@ export default async function AdminAnimalsPage({
                 </td>
                 <td className={styles.nameCell}>{animal.name}</td>
                 <td className={styles.hideSmall}>{labelFor(SPECIES_OPTIONS, animal.species)}</td>
+                <td className={styles.hideSmall}>
+                  {(() => {
+                    const fee = feeFor(schedule, animal.species, animal.birth_date, animal.adoption_fee);
+                    if (!fee) return <span className="muted">—</span>;
+                    return (
+                      <>
+                        {formatFee(fee.amount)}
+                        {fee.special && <span className={styles.specialTag}>own price</span>}
+                      </>
+                    );
+                  })()}
+                </td>
                 <td>
                   <span className={statusClass(animal.status)}>
                     {labelFor(STATUS_OPTIONS, animal.status).split(' — ')[0]}

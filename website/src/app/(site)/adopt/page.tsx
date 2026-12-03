@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Hero from '@/components/Hero';
 import { SHELTER } from '@/data/site';
-import { getAvailablePets } from '@/lib/pets';
+import { getAvailablePets, getFeeSchedule } from '@/lib/pets';
 import PetBrowser from './PetBrowser';
 import AdoptionForm from './AdoptionForm';
+import FeeSchedule from './FeeSchedule';
 import styles from './adopt.module.css';
 
 export const metadata: Metadata = { title: 'Adopt a Pet' };
@@ -17,7 +18,7 @@ const STEPS = [
 ];
 
 export default async function AdoptPage() {
-  const pets = await getAvailablePets();
+  const [pets, feeSchedule] = await Promise.all([getAvailablePets(), getFeeSchedule()]);
   // Local date for the signature field, e.g. 2026-11-10.
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
 
@@ -41,7 +42,17 @@ export default async function AdoptPage() {
         </div>
       </section>
 
-      <section className="section sectionGray">
+      {feeSchedule && (
+        <section className="section sectionGray" id="fees">
+          <div className="container">
+            <h2 className="sectionTitle">Adoption Fees</h2>
+            <p className="lead">Fees depend on the pet&apos;s species and age.</p>
+            <FeeSchedule schedule={feeSchedule} />
+          </div>
+        </section>
+      )}
+
+      <section className="section">
         <div className="container">
           <h2 className="sectionTitle">How to Adopt</h2>
           <ol className={styles.steps}>
@@ -56,7 +67,7 @@ export default async function AdoptPage() {
         </div>
       </section>
 
-      <section className="section" id="apply">
+      <section className="section sectionGray" id="apply">
         <div className="container">
           <h2 className="sectionTitle">Adoption Application &amp; Agreement</h2>
           <p className="lead">
