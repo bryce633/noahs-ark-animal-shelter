@@ -1,9 +1,16 @@
 .hero {
+  /* Show the whole hero image: it scales with the page width and is never
+     cropped. Any extra height (text taller than the image) gets the dark
+     fill instead of cutting the picture. */
   background:
-    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url('/images/hero.png') center 40% / cover no-repeat;
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)) center / 100% 100% no-repeat,
+    url('/images/hero.png') center / contain no-repeat;
+  background-color: #1d1d1d;
   color: var(--white);
-  min-height: clamp(400px, 55vh, 560px);
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  min-height: calc(100vw * 312 / 1039);
   display: flex;
   align-items: center;
 }
@@ -41,11 +48,21 @@
   margin-top: 12px;
 }
 
-@media (max-width: 600px) {
+/* Narrow screens: the picture is too short to hold the text, so show the whole
+   image as a banner on top and put the text underneath on the dark fill. */
+@media (max-width: 900px) {
   .hero {
-    min-height: 320px;
+    --img-h: calc(100vw * 312 / 1039);
+    min-height: 0;
+    padding-top: var(--img-h);
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) top / 100% var(--img-h) no-repeat,
+      url('/images/hero.png') top / 100% var(--img-h) no-repeat;
+    background-color: #1d1d1d;
   }
+}
 
+@media (max-width: 600px) {
   .title {
     font-size: 38px;
   }
