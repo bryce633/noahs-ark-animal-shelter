@@ -29,12 +29,16 @@ body {
   padding: 0;
 }
 
-body {
+html {
   background: var(--cream);
-  color: var(--text);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  font-size: 18px;
-  line-height: 1.5;
+  /* Hide the scroll bar so no white gutter is drawn; the page still scrolls
+     with wheel, trackpad, keyboard and touch. */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 a {
