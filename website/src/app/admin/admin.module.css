@@ -342,6 +342,15 @@
   color: var(--muted);
 }
 
+.warning {
+  background: #fff4e0;
+  color: #7a4b00;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
 .formButtons {
   display: flex;
   gap: 12px;

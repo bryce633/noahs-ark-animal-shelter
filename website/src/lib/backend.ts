@@ -57,3 +57,20 @@ export type Animal = PublicAnimal & {
   created_at: string;
   updated_at: string;
 };
+
+// Fields returned by the backend's public route (GET /api/public/campaigns).
+export type PublicCampaign = {
+  id: number;
+  title: string;
+  description: string | null;
+  photo_url: string | null;
+  is_featured: number;
+};
+
+// Full campaign record from the protected admin routes.
+export type Campaign = PublicCampaign & {
+  is_visible: number;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};

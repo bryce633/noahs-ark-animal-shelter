@@ -1,29 +1,6 @@
-// Placeholder campaigns, events, and adoption stories. The shelter should
-// confirm every number, date, and name before the site goes live.
-
-export const OPENING_CAMPAIGN = {
-  title: "Help Noah's Ark Open Its Doors!",
-  description:
-    "We're raising money to finish our building, buy supplies, and open as Colby's safe haven for dogs and cats.",
-};
-
-export const CAMPAIGNS = [
-  {
-    title: 'Kennel Fund',
-    description: 'Help us build safe, comfortable kennels for 20 dogs.',
-    image: '/images/dog.png',
-  },
-  {
-    title: 'Cat Room Fund',
-    description: 'A cozy, quiet room with climbing towers for our cats.',
-    image: '/images/cat.png',
-  },
-  {
-    title: 'Spay & Neuter Fund',
-    description: 'Help prevent pet overpopulation in rural Kansas.',
-    image: '/images/dog.png',
-  },
-];
+// Placeholder events and adoption stories. The shelter should confirm every
+// date and name before the site goes live. (Campaigns are edited in the
+// admin side and stored by the backend.)
 
 export const EVENTS = [
   {

@@ -7,9 +7,9 @@ import { parseId } from '../lib/validate.js';
 import { config } from '../config.js';
 import { db } from '../db.js';
 
-// Animal photos uploaded from the website's admin side. Files are saved in
-// config.uploadsDir (data/uploads by default) and served publicly at
-// /uploads/<file>; the animal's photo_url stores that /uploads/... path.
+// Animal and campaign photos uploaded from the website's admin side. Files are
+// saved in config.uploadsDir (data/uploads by default) and served publicly at
+// /uploads/<file>; the record's photo_url stores that /uploads/... path.
 export const photosRouter = new Router();
 
 const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
@@ -38,6 +38,23 @@ export function removeUploadedPhoto(photoUrl) {
   if (existsSync(filePath)) unlinkSync(filePath);
 }
 
+// Reads an uploaded photo from the request body (raw image bytes with an
+// image/* Content-Type), saves it as <namePrefix>-<time>.<type>, and returns
+// its /uploads/... path.
+export async function saveUploadedPhoto(req, namePrefix) {
+  if (!(req.headers['content-type'] || '').startsWith('image/')) {
+    throw new HttpError(415, 'Send the photo as the request body with an image/* Content-Type');
+  }
+
+  const buffer = await readRawBody(req, MAX_PHOTO_BYTES);
+  const type = detectImageType(buffer);
+  if (!type) throw new HttpError(415, 'Photo must be a JPEG, PNG or WebP image');
+
+  const fileName = `${namePrefix}-${Date.now()}.${type}`;
+  await writeFile(path.join(config.uploadsDir, fileName), buffer);
+  return UPLOAD_PREFIX + fileName;
+}
+
 function getAnimalOr404(id) {
   const animal = db.prepare('SELECT * FROM animals WHERE id = ?').get(id);
   if (!animal) throw new HttpError(404, `No animal found with id ${id}`);
@@ -48,21 +65,11 @@ function getAnimalOr404(id) {
 photosRouter.post('/api/animals/:id/photo', requireAuth, async (req, res, ctx) => {
   const id = parseId(ctx.params.id, 'animal id');
   const animal = getAnimalOr404(id);
-
-  if (!(req.headers['content-type'] || '').startsWith('image/')) {
-    throw new HttpError(415, 'Send the photo as the request body with an image/* Content-Type');
-  }
-
-  const buffer = await readRawBody(req, MAX_PHOTO_BYTES);
-  const type = detectImageType(buffer);
-  if (!type) throw new HttpError(415, 'Photo must be a JPEG, PNG or WebP image');
-
-  const fileName = `${id}-${Date.now()}.${type}`;
-  await writeFile(path.join(config.uploadsDir, fileName), buffer);
+  const photoUrl = await saveUploadedPhoto(req, String(id));
 
   db.prepare(
     "UPDATE animals SET photo_url = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?"
-  ).run(UPLOAD_PREFIX + fileName, id);
+  ).run(photoUrl, id);
   removeUploadedPhoto(animal.photo_url);
 
   ctx.sendJson(200, { animal: getAnimalOr404(id) });

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Hero from '@/components/Hero';
 import { InfoCard } from '@/components/Cards';
-import { OPENING_CAMPAIGN } from '@/data/campaigns';
 import { SHELTER } from '@/data/site';
+import { DEFAULT_CAMPAIGN_TITLE, getCampaigns } from '@/lib/campaigns';
 import DonationBox from './DonationBox';
 import styles from './donate.module.css';
 
@@ -15,11 +15,14 @@ const TIERS = [
   { name: 'Platinum', price: '$5,000', perks: 'Name a kennel or cat room + all perks.' },
 ];
 
-export default function DonatePage() {
+export default async function DonatePage() {
+  // The headline is the featured campaign's title, set in the admin side.
+  const campaigns = await getCampaigns();
+
   return (
     <>
       <Hero
-        title={OPENING_CAMPAIGN.title}
+        title={campaigns?.featured?.title ?? DEFAULT_CAMPAIGN_TITLE}
         subtitle="Every gift brings us one step closer to a safe haven for dogs and cats in Colby, Kansas."
       />
 

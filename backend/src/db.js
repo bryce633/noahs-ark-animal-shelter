@@ -134,6 +134,20 @@ CREATE TABLE IF NOT EXISTS adoptions (
   created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 
+-- Fundraising campaigns on the website's Campaigns page. The featured one is
+-- shown large at the top; is_visible = 0 hides a campaign without deleting it.
+CREATE TABLE IF NOT EXISTS campaigns (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  title       TEXT NOT NULL,
+  description TEXT,
+  photo_url   TEXT,
+  is_featured INTEGER NOT NULL DEFAULT 0,
+  is_visible  INTEGER NOT NULL DEFAULT 1,
+  sort_order  INTEGER NOT NULL DEFAULT 0,
+  created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
 CREATE INDEX IF NOT EXISTS idx_animals_status ON animals(status);
 CREATE INDEX IF NOT EXISTS idx_animals_species ON animals(species);
 CREATE INDEX IF NOT EXISTS idx_intake_animal ON intake_records(animal_id);
@@ -150,8 +164,53 @@ CREATE INDEX IF NOT EXISTS idx_adoptions_person ON adoptions(person_id);
 // skips existing tables, so each one is added here when it's missing.
 const ADDED_COLUMNS = [{ table: 'animals', column: 'adoption_fee', type: 'REAL' }];
 
+// The campaigns the website showed before they could be edited in the admin
+// side. Added once, when the campaigns table is first created; after that
+// the admin's changes (including deleting them) are kept.
+const STARTER_CAMPAIGNS = [
+  {
+    title: "Help Noah's Ark Open Its Doors!",
+    description:
+      "We're raising money to finish our building, buy supplies, and open as Colby's safe haven for dogs and cats.",
+    photoUrl: '/images/cat.png',
+    isFeatured: 1,
+  },
+  {
+    title: 'Kennel Fund',
+    description: 'Help us build safe, comfortable kennels for 20 dogs.',
+    photoUrl: '/images/dog.png',
+    isFeatured: 0,
+  },
+  {
+    title: 'Cat Room Fund',
+    description: 'A cozy, quiet room with climbing towers for our cats.',
+    photoUrl: '/images/cat.png',
+    isFeatured: 0,
+  },
+  {
+    title: 'Spay & Neuter Fund',
+    description: 'Help prevent pet overpopulation in rural Kansas.',
+    photoUrl: '/images/dog.png',
+    isFeatured: 0,
+  },
+];
+
+function tableExists(name) {
+  return Boolean(db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(name));
+}
+
 export function initSchema() {
+  const hadCampaigns = tableExists('campaigns');
   db.exec(SCHEMA);
+
+  if (!hadCampaigns) {
+    const insert = db.prepare(
+      'INSERT INTO campaigns (title, description, photo_url, is_featured, sort_order) VALUES (?, ?, ?, ?, ?)'
+    );
+    STARTER_CAMPAIGNS.forEach((campaign, index) => {
+      insert.run(campaign.title, campaign.description, campaign.photoUrl, campaign.isFeatured, index + 1);
+    });
+  }
 
   for (const { table, column, type } of ADDED_COLUMNS) {
     const existing = db.prepare(`PRAGMA table_info(${table})`).all().map((row) => row.name);

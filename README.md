@@ -55,6 +55,9 @@ backend isn't running.
 
 - Animals marked **Available** in the admin side show up on the public Adopt and
   Home pages (the website reads them from `GET /api/public/animals`).
+- Campaigns are added and edited under **Campaigns** in the admin side. Shown campaigns
+  appear on the Campaigns page, and the **featured** one is shown large at the top and
+  is the Donate page headline (`GET /api/public/campaigns`).
 - Everything under `/admin` requires the admin login; the public site never links to it.
 - More detail: [`website/README.md`](website/README.md) and [`backend/README.md`](backend/README.md).
 

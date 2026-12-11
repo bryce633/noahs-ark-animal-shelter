@@ -25,6 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <nav className={styles.barLinks}>
           <Link href="/admin">Dashboard</Link>
           <Link href="/admin/animals">Animals</Link>
+          <Link href="/admin/campaigns">Campaigns</Link>
           <Link href="/admin/fees">Fees</Link>
           <Link href="/" target="_blank">
             View Website ↗

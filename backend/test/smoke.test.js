@@ -351,3 +351,81 @@ test('the fee schedule starts with placeholder prices and can be updated by the 
   });
   assert.equal(badAges.status, 422);
 });
+
+test('a new database starts with the starter campaigns, one of them featured', async () => {
+  const { status, json } = await api('GET', '/api/public/campaigns');
+  assert.equal(status, 200);
+  assert.deepEqual(
+    json.campaigns.map((c) => c.title),
+    ["Help Noah's Ark Open Its Doors!", 'Kennel Fund', 'Cat Room Fund', 'Spay & Neuter Fund']
+  );
+  assert.equal(json.campaigns.filter((c) => c.is_featured === 1).length, 1);
+  assert.equal(json.campaigns[0].is_visible, undefined); // admin-only fields stay private
+});
+
+test('the admin can add, feature, hide, edit and delete campaigns', async () => {
+  const unauthenticated = await api('POST', '/api/campaigns', { body: { title: 'Nope' } });
+  assert.equal(unauthenticated.status, 401);
+
+  const missingTitle = await api('POST', '/api/campaigns', { token: adminToken, body: { description: 'x' } });
+  assert.equal(missingTitle.status, 422);
+
+  const created = await api('POST', '/api/campaigns', {
+    token: adminToken,
+    body: { title: 'Winter Blanket Drive', description: 'Warm bedding for every kennel.', isFeatured: true },
+  });
+  assert.equal(created.status, 201);
+  const id = created.json.campaign.id;
+  assert.equal(created.json.campaign.is_visible, 1);
+
+  // Featuring the new one un-features the old one, and new campaigns go last.
+  let shown = (await api('GET', '/api/public/campaigns')).json.campaigns;
+  assert.deepEqual(shown.filter((c) => c.is_featured === 1).map((c) => c.id), [id]);
+  assert.equal(shown.at(-1).id, id);
+
+  const hidden = await api('PATCH', `/api/campaigns/${id}`, { token: adminToken, body: { isVisible: false } });
+  assert.equal(hidden.status, 200);
+  shown = (await api('GET', '/api/public/campaigns')).json.campaigns;
+  assert.equal(shown.some((c) => c.id === id), false);
+  const all = (await api('GET', '/api/campaigns', { token: adminToken })).json.campaigns;
+  assert.equal(all.some((c) => c.id === id), true);
+
+  const edited = await api('PATCH', `/api/campaigns/${id}`, {
+    token: adminToken,
+    body: { title: 'Blanket Drive', description: '', sortOrder: 0, isVisible: true },
+  });
+  assert.equal(edited.status, 200);
+  assert.equal(edited.json.campaign.title, 'Blanket Drive');
+  assert.equal(edited.json.campaign.description, null);
+  assert.equal((await api('GET', '/api/public/campaigns')).json.campaigns[0].id, id);
+
+  const badOrder = await api('PATCH', `/api/campaigns/${id}`, { token: adminToken, body: { sortOrder: 1.5 } });
+  assert.equal(badOrder.status, 422);
+  const badFlag = await api('PATCH', `/api/campaigns/${id}`, { token: adminToken, body: { isVisible: 'yes' } });
+  assert.equal(badFlag.status, 422);
+
+  const deleted = await api('DELETE', `/api/campaigns/${id}`, { token: adminToken });
+  assert.equal(deleted.status, 200);
+  assert.equal((await api('GET', `/api/campaigns/${id}`, { token: adminToken })).status, 404);
+});
+
+test('uploading and removing a campaign photo', async () => {
+  const created = await api('POST', '/api/campaigns', { token: adminToken, body: { title: 'Photo Fund' } });
+  const id = created.json.campaign.id;
+
+  const res = await fetch(`${baseUrl}/api/campaigns/${id}/photo`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'image/png', Authorization: `Bearer ${adminToken}` },
+    body: tinyPng,
+  });
+  assert.equal(res.status, 200);
+  const photoUrl = (await res.json()).campaign.photo_url;
+  assert.match(photoUrl, /^\/uploads\/campaign-\d+-\d+\.png$/);
+  assert.equal((await fetch(`${baseUrl}${photoUrl}`)).status, 200);
+
+  const removed = await api('DELETE', `/api/campaigns/${id}/photo`, { token: adminToken });
+  assert.equal(removed.json.campaign.photo_url, null);
+  assert.equal((await fetch(`${baseUrl}${photoUrl}`)).status, 404);
+
+  await api('DELETE', `/api/campaigns/${id}`, { token: adminToken });
+});

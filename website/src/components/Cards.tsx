@@ -60,7 +60,13 @@ export function CampaignCard({ title, description, image, donateHref }: Campaign
   return (
     <article className={styles.whitePhotoCard}>
       <div className={styles.wideImage}>
-        <Image src={image} alt="" fill sizes="(max-width: 600px) 100vw, 320px" />
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="(max-width: 600px) 100vw, 320px"
+          unoptimized={image.startsWith('http') || image.startsWith('/uploads/')}
+        />
       </div>
       <div className={styles.cardBody}>
         <h3 className={styles.cardTitle}>{title}</h3>

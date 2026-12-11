@@ -146,12 +146,17 @@ All request/response bodies are JSON. Dates are `YYYY-MM-DD` strings.
 | GET | `/api/adoptions` | Full adoption history. |
 | GET | `/api/dashboard/stats` | Counts by status/species, pending applications, active fosters, adoptions this month, recent intakes, medical items due within 14 days. |
 | GET | `/api/health` | No auth required. |
+| GET/POST | `/api/campaigns` | Fundraising campaigns, hidden ones included. POST takes `title`, optional `description`, `isVisible`, `isFeatured`, `sortOrder`. |
+| GET/PATCH | `/api/campaigns/:id` | Featuring a campaign un-features the others. |
+| DELETE | `/api/campaigns/:id` | Admin only. |
+| POST/DELETE | `/api/campaigns/:id/photo` | Upload (raw image body) or remove the campaign's photo. |
 
 ### Public (for the website — no auth)
 | Method | Path | Notes |
 |---|---|---|
 | GET | `/api/public/animals?species=` | Only `AVAILABLE` animals, only public-safe fields (no microchip, medical, foster, or adopter info). |
 | GET | `/api/public/animals/:id` | 404 unless the animal is `AVAILABLE`. |
+| GET | `/api/public/campaigns` | Visible campaigns in display order; `is_featured` marks the one shown large. |
 
 ## A note on `node:sqlite`
 

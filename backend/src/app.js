@@ -12,6 +12,7 @@ import { dashboardRouter } from './routes/dashboard.js';
 import { publicRouter } from './routes/public.js';
 import { photosRouter } from './routes/photos.js';
 import { feesRouter } from './routes/fees.js';
+import { campaignsRouter } from './routes/campaigns.js';
 
 const router = new Router();
 router.use('', authRouter);
@@ -24,6 +25,7 @@ router.use('', dashboardRouter);
 router.use('', publicRouter);
 router.use('', photosRouter);
 router.use('', feesRouter);
+router.use('', campaignsRouter);
 
 router.get('/api/health', async (req, res, ctx) => {
   ctx.sendJson(200, { status: 'ok', time: new Date().toISOString() });
