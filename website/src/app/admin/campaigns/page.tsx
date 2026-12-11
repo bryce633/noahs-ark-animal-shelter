@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { adminFetch } from '@/lib/session';
 import type { Campaign } from '@/lib/backend';
+import { NO_PHOTO } from '@/lib/photoRules';
 import { setCampaignVisible } from '../actions';
 import styles from '../admin.module.css';
 
@@ -54,7 +55,7 @@ export default async function AdminCampaignsPage({
               <tr key={campaign.id}>
                 <td>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className={styles.thumb} src={campaign.photo_url || '/images/dog.png'} alt="" />
+                  <img className={styles.thumb} src={campaign.photo_url || NO_PHOTO} alt="" />
                 </td>
                 <td className={styles.nameCell}>
                   {campaign.title}

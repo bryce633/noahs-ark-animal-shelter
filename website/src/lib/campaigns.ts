@@ -1,14 +1,15 @@
 import { connection } from 'next/server';
 import { BACKEND_URL, type PublicCampaign } from './backend';
+import { NO_PHOTO } from './photoRules';
 
 // Fundraising campaigns, edited in the admin side under Campaigns.
 
 // The Donate page headline when there is no featured campaign.
 export const DEFAULT_CAMPAIGN_TITLE = 'Help Noah’s Ark Open Its Doors!';
 
-// A campaign's photo, or a placeholder when it has none.
+// A campaign's photo, or the blank "no photo" picture when it has none.
 export function campaignImage(campaign: { photo_url: string | null }) {
-  return campaign.photo_url || '/images/dog.png';
+  return campaign.photo_url || NO_PHOTO;
 }
 
 // Uploaded photos are served straight from the backend, not resized by Next.js.

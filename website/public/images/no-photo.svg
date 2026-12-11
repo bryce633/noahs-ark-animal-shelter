@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="No photo">
+  <!-- Shown for campaigns without a photo. Square, with the drawing in the
+       middle, so it still looks right when cropped to any card shape. -->
+  <rect width="400" height="400" fill="#efebe4"/>
+  <g transform="translate(200 200)" fill="#c6bdaf">
+    <rect x="-84" y="-64" width="168" height="128" rx="16" fill="none" stroke="#c6bdaf" stroke-width="8"/>
+    <path d="M0 2c-15 0-33 17-33 32 0 10 8 15 17 15 7 0 11-3 16-3s9 3 16 3c9 0 17-5 17-15 0-15-18-32-33-32z"/>
+    <ellipse cx="-31" cy="-8" rx="10" ry="13" transform="rotate(-25 -31 -8)"/>
+    <ellipse cx="-12" cy="-27" rx="10" ry="14" transform="rotate(-8 -12 -27)"/>
+    <ellipse cx="12" cy="-27" rx="10" ry="14" transform="rotate(8 12 -27)"/>
+    <ellipse cx="31" cy="-8" rx="10" ry="13" transform="rotate(25 31 -8)"/>
+  </g>
+</svg>

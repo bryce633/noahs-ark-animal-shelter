@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useActionState, useState } from 'react';
 import type { Campaign } from '@/lib/backend';
+import { NO_PHOTO } from '@/lib/photoRules';
 import { deleteCampaign, saveCampaign } from '../actions';
 import PhotoPicker from '../PhotoPicker';
 import styles from '../admin.module.css';
@@ -113,7 +114,8 @@ export default function CampaignForm({
 
         <PhotoPicker
           savedPhoto={campaign?.photo_url ?? null}
-          fallback="/images/dog.png"
+          fallback={NO_PHOTO}
+          emptyLabel="No photo — the website shows this blank picture instead. A photo is optional."
           failedMessage={photoFailed ? 'The campaign was saved, but the photo didn’t upload. Please try again.' : ''}
         />
       </form>

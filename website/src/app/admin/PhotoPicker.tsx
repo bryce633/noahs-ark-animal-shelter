@@ -11,10 +11,12 @@ import styles from './admin.module.css';
 export default function PhotoPicker({
   savedPhoto,
   fallback,
+  emptyLabel = 'No photo yet — a placeholder will be shown on the website.',
   failedMessage = '',
 }: {
   savedPhoto: string | null;
   fallback: string; // placeholder shown when there's no photo
+  emptyLabel?: string; // the note under the placeholder
   failedMessage?: string; // shown when the last upload didn't work
 }) {
   const fileInput = useRef<HTMLInputElement>(null);
@@ -57,11 +59,7 @@ export default function PhotoPicker({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={styles.previewImage} src={preview || fallback} alt="Photo preview" />
       <p className={styles.previewLabel}>
-        {chosenPreview
-          ? 'New photo — it uploads when you save.'
-          : preview
-            ? 'Current photo'
-            : 'No photo yet — a placeholder will be shown on the website.'}
+        {chosenPreview ? 'New photo — it uploads when you save.' : preview ? 'Current photo' : emptyLabel}
       </p>
 
       <div className={styles.photoButtons}>
