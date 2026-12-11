@@ -1,10 +1,11 @@
 'use client';
 
-import SubmitForm, { CheckGroup } from '@/components/SubmitForm';
+import SubmitForm, { CheckGroup, SubmitButton } from '@/components/SubmitForm';
 
 export default function VolunteerForm() {
   return (
     <SubmitForm
+      kind="volunteer"
       successTitle="Thank you for volunteering!"
       successMessage="We've received your application. Someone from Noah's Ark will reach out soon about getting started."
     >
@@ -66,9 +67,7 @@ export default function VolunteerForm() {
       </label>
 
       <div className="center">
-        <button type="submit" className="btn btnNavy">
-          Submit Application
-        </button>
+        <SubmitButton className="btn btnNavy">Submit Application</SubmitButton>
       </div>
     </SubmitForm>
   );

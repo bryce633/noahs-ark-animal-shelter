@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import SubmitForm from '@/components/SubmitForm';
+import SubmitForm, { SubmitButton } from '@/components/SubmitForm';
 import type { Pet } from '@/lib/pets';
 import {
   ADOPTION_FEE,
@@ -83,6 +83,7 @@ export default function AdoptionForm({ pets, today }: { pets: Pet[]; today: stri
 
   return (
     <SubmitForm
+      kind="adoption"
       successTitle="Thank you!"
       successMessage="We've received your signed adoption agreement. Someone from Noah's Ark will call you within a few days to set up a meet & greet."
     >
@@ -241,9 +242,7 @@ export default function AdoptionForm({ pets, today }: { pets: Pet[]; today: stri
       </div>
 
       <div className="center">
-        <button type="submit" className="btn btnNavy">
-          Sign &amp; Submit Agreement
-        </button>
+        <SubmitButton className="btn btnNavy">Sign &amp; Submit Agreement</SubmitButton>
       </div>
       <p className="formNote">
         Submitting this agreement doesn&apos;t guarantee adoption. We&apos;ll contact you to talk about next steps.

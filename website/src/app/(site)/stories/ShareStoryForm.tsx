@@ -1,10 +1,11 @@
 'use client';
 
-import SubmitForm from '@/components/SubmitForm';
+import SubmitForm, { SubmitButton } from '@/components/SubmitForm';
 
 export default function ShareStoryForm() {
   return (
     <SubmitForm
+      kind="story"
       successTitle="Thank you for sharing!"
       successMessage="We can't wait to read your story. We'll reach out if we'd like to feature it on our website."
     >
@@ -37,9 +38,7 @@ export default function ShareStoryForm() {
         <input className="input" type="file" name="photo" accept="image/*" />
       </label>
       <div className="center">
-        <button type="submit" className="btn btnBrown">
-          Share My Story
-        </button>
+        <SubmitButton className="btn btnBrown">Share My Story</SubmitButton>
       </div>
     </SubmitForm>
   );

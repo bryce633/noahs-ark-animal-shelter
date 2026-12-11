@@ -58,9 +58,14 @@ The menu and footer on every page come from `src/components/Nav.tsx` and
       hours, and sponsor tiers with real information from the shelter.
 - [ ] Set `GIVEBUTTER_URL` in `src/data/site.ts` to the real campaign link and
       add the Givebutter QR code on the Donate page.
-- [ ] Connect the forms (adoption, volunteer, contact, share your story) to a
-      form service or the backend (`../backend`) so submissions are
-      emailed to Noahsarkcolby@gmail.com. Right now they only show a thank-you
-      message — see `src/components/SubmitForm.tsx`.
+- [ ] Turn on form emails. The four forms (adoption agreement, volunteer,
+      contact, share your story) are emailed to Noahsarkcolby@gmail.com
+      through the shelter's Gmail (`src/app/(site)/actions.ts`,
+      `src/lib/email.ts`). On the shelter's Google account, turn on 2-Step
+      Verification and create an **app password** (Google Account → Security →
+      App passwords), then set `SMTP_USER` and `SMTP_PASS` in the server's
+      environment (see `.env.example`). Until then, `npm run dev` prints each
+      email in the terminal instead of sending it, and the live site shows an
+      error asking people to call.
 - [ ] Add the shelter's real social media links in `src/components/Footer.tsx`.
 - [ ] Swap in higher-resolution photos.

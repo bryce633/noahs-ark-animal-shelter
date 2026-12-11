@@ -1,10 +1,11 @@
 'use client';
 
-import SubmitForm from '@/components/SubmitForm';
+import SubmitForm, { SubmitButton } from '@/components/SubmitForm';
 
 export default function ContactForm() {
   return (
     <SubmitForm
+      kind="contact"
       successTitle="Message sent!"
       successMessage="Thanks for reaching out. We'll get back to you as soon as we can."
     >
@@ -43,9 +44,7 @@ export default function ContactForm() {
         <textarea className="input" name="message" placeholder="How can we help?" required />
       </label>
       <div className="center">
-        <button type="submit" className="btn btnNavy">
-          Send Message
-        </button>
+        <SubmitButton className="btn btnNavy">Send Message</SubmitButton>
       </div>
     </SubmitForm>
   );

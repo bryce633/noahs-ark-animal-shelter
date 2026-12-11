@@ -65,6 +65,8 @@ backend isn't running.
 
 - Set a long random `AUTH_SECRET` and a new `ADMIN_PASSWORD` in the server's `backend/.env`
   (never commit `.env` files).
-- Connect the website forms (adoption agreement, volunteer, contact, stories) so
-  submissions are saved/emailed — right now they only show a thank-you message.
+- Turn on form emails: the website forms (adoption agreement, volunteer, contact,
+  stories) email Noahsarkcolby@gmail.com once `SMTP_USER` and `SMTP_PASS` (a Gmail
+  app password) are set for the website. Without them, `npm run dev` prints each
+  email in the terminal instead of sending it.
 - See the checklist at the end of [`website/README.md`](website/README.md).
