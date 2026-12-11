@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import Hero from '@/components/Hero';
-import { CampaignCard, EventRow, ProgressBar } from '@/components/Cards';
-import { CAMPAIGNS, EVENTS, OPENING_CAMPAIGN, formatMoney } from '@/data/campaigns';
+import { CampaignCard, EventRow } from '@/components/Cards';
+import { CAMPAIGNS, EVENTS, OPENING_CAMPAIGN } from '@/data/campaigns';
 import { GIVEBUTTER_URL, SHELTER } from '@/data/site';
 import styles from './campaigns.module.css';
 
@@ -25,11 +25,6 @@ export default function CampaignsPage() {
               <span className="badge">OPENING CAMPAIGN</span>
               <h3 className={styles.featuredTitle}>{OPENING_CAMPAIGN.title}</h3>
               <p>{OPENING_CAMPAIGN.description}</p>
-              <ProgressBar raised={OPENING_CAMPAIGN.raised} goal={OPENING_CAMPAIGN.goal} />
-              <div className={styles.raisedRow}>
-                <span className={styles.raised}>{formatMoney(OPENING_CAMPAIGN.raised)} raised</span>
-                <span className={styles.goal}>Goal: {formatMoney(OPENING_CAMPAIGN.goal)}</span>
-              </div>
               <Link href="/donate" className="btn btnBrown">
                 Donate with Givebutter
               </Link>

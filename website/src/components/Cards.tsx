@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Pet } from '@/lib/pets';
-import { formatMoney } from '@/data/campaigns';
 import { formatFee } from '@/lib/fees';
 import PetDescription from './PetDescription';
 import styles from './Cards.module.css';
@@ -50,32 +49,14 @@ export function InfoCard({ title, body, large = false }: InfoCardProps) {
   );
 }
 
-export function ProgressBar({ raised, goal }: { raised: number; goal: number }) {
-  const percent = Math.min(100, Math.round((raised / goal) * 100));
-  return (
-    <div
-      className={styles.track}
-      role="progressbar"
-      aria-valuenow={percent}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-label={`${formatMoney(raised)} raised of ${formatMoney(goal)} goal`}
-    >
-      <div className={styles.fill} style={{ width: `${percent}%` }} />
-    </div>
-  );
-}
-
 type CampaignCardProps = {
   title: string;
   description: string;
-  raised: number;
-  goal: number;
   image: string;
   donateHref: string;
 };
 
-export function CampaignCard({ title, description, raised, goal, image, donateHref }: CampaignCardProps) {
+export function CampaignCard({ title, description, image, donateHref }: CampaignCardProps) {
   return (
     <article className={styles.whitePhotoCard}>
       <div className={styles.wideImage}>
@@ -83,11 +64,7 @@ export function CampaignCard({ title, description, raised, goal, image, donateHr
       </div>
       <div className={styles.cardBody}>
         <h3 className={styles.cardTitle}>{title}</h3>
-        <p>{description}</p>
-        <ProgressBar raised={raised} goal={goal} />
-        <p className={styles.raised}>
-          {formatMoney(raised)} raised of {formatMoney(goal)}
-        </p>
+        <p className={styles.campaignText}>{description}</p>
         <a href={donateHref} className={`btn btnBrown ${styles.cardButton}`}>
           Give Now
         </a>

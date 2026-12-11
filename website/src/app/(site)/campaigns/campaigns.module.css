@@ -34,24 +34,6 @@
   line-height: 1.2;
 }
 
-.raisedRow {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 21px;
-  flex-wrap: wrap;
-}
-
-.raised {
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.goal {
-  font-weight: 600;
-  color: var(--muted);
-}
-
 .events {
   display: flex;
   flex-direction: column;

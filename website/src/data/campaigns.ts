@@ -5,31 +5,22 @@ export const OPENING_CAMPAIGN = {
   title: "Help Noah's Ark Open Its Doors!",
   description:
     "We're raising money to finish our building, buy supplies, and open as Colby's safe haven for dogs and cats.",
-  raised: 12500,
-  goal: 50000,
-  donors: 84,
 };
 
 export const CAMPAIGNS = [
   {
     title: 'Kennel Fund',
     description: 'Help us build safe, comfortable kennels for 20 dogs.',
-    raised: 4000,
-    goal: 10000,
     image: '/images/dog.png',
   },
   {
     title: 'Cat Room Fund',
     description: 'A cozy, quiet room with climbing towers for our cats.',
-    raised: 1500,
-    goal: 6000,
     image: '/images/cat.png',
   },
   {
     title: 'Spay & Neuter Fund',
     description: 'Help prevent pet overpopulation in rural Kansas.',
-    raised: 2200,
-    goal: 5000,
     image: '/images/dog.png',
   },
 ];
@@ -103,7 +94,3 @@ export const STORIES = [
     image: '/images/cat.png',
   },
 ];
-
-export function formatMoney(amount: number) {
-  return `$${amount.toLocaleString('en-US')}`;
-}

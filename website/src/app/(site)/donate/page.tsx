@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Hero from '@/components/Hero';
-import { InfoCard, ProgressBar } from '@/components/Cards';
-import { OPENING_CAMPAIGN, formatMoney } from '@/data/campaigns';
+import { InfoCard } from '@/components/Cards';
+import { OPENING_CAMPAIGN } from '@/data/campaigns';
 import { SHELTER } from '@/data/site';
 import DonationBox from './DonationBox';
 import styles from './donate.module.css';
@@ -26,14 +26,6 @@ export default function DonatePage() {
       <section className="section">
         <div className="container">
           <h2 className="sectionTitle">Our Opening Campaign</h2>
-          <div className={styles.progress}>
-            <div className={styles.progressLabels}>
-              <span className={styles.raisedText}>{formatMoney(OPENING_CAMPAIGN.raised)} raised</span>
-              <span className={styles.goalText}>Goal: {formatMoney(OPENING_CAMPAIGN.goal)}</span>
-            </div>
-            <ProgressBar raised={OPENING_CAMPAIGN.raised} goal={OPENING_CAMPAIGN.goal} />
-            <p className="muted">{OPENING_CAMPAIGN.donors} donors • Every dollar counts!</p>
-          </div>
           <DonationBox />
         </div>
       </section>

@@ -264,21 +264,6 @@
   }
 }
 
-/* ---------- Progress bar ---------- */
-
-.track {
-  height: 14px;
-  background: var(--track);
-  border-radius: 7px;
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  background: var(--brown);
-  border-radius: 7px;
-}
-
 /* ---------- White photo cards (campaigns, stories) ---------- */
 
 .whitePhotoCard {
@@ -319,10 +304,8 @@
   color: var(--navy);
 }
 
-.raised {
-  font-weight: 600;
-  color: var(--muted);
-  font-size: 15px;
+/* Fills the spare space so every card's Give Now button lines up at the bottom. */
+.campaignText {
   flex-grow: 1;
 }
 
