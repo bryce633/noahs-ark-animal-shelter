@@ -1,101 +1,21 @@
 import type { Metadata } from 'next';
-import Hero from '@/components/Hero';
-import { InfoCard } from '@/components/Cards';
-import { SHELTER } from '@/data/site';
-import { DEFAULT_CAMPAIGN_TITLE, getCampaigns } from '@/lib/campaigns';
-import DonationBox from './DonationBox';
-import styles from './donate.module.css';
 
-export const metadata: Metadata = { title: 'Donate' };
+// A blank placeholder while the Donate page is being redone. Every Donate
+// button on the site still links here. The full page it replaced (donation
+// box, sponsor tiers, other ways to give) is in git history, and
+// DonationBox.tsx and donate.module.css are kept for reuse.
+export const metadata: Metadata = {
+  title: 'Donate',
+  robots: { index: false }, // keep search engines off the placeholder
+};
 
-const TIERS = [
-  { name: 'Bronze', price: '$250', perks: 'Name on our Founding Sponsors web page.' },
-  { name: 'Silver', price: '$500', perks: 'Name on our sponsor wall + web page.' },
-  { name: 'Gold', price: '$1,000', perks: 'Engraved paw-print plaque at the shelter.' },
-  { name: 'Platinum', price: '$5,000', perks: 'Name a kennel or cat room + all perks.' },
-];
-
-export default async function DonatePage() {
-  // The headline is the featured campaign's title, set in the admin side.
-  const campaigns = await getCampaigns();
-
+export default function DonatePage() {
   return (
-    <>
-      <Hero
-        title={campaigns?.featured?.title ?? DEFAULT_CAMPAIGN_TITLE}
-        subtitle="Every gift brings us one step closer to a safe haven for dogs and cats in Colby, Kansas."
-      />
-
-      <section className="section">
-        <div className="container">
-          <h2 className="sectionTitle">Our Opening Campaign</h2>
-          <DonationBox />
-        </div>
-      </section>
-
-      <section className="section sectionGray">
-        <div className="container">
-          <h2 className="sectionTitle">Your Gift at Work</h2>
-          <div className="grid3">
-            <InfoCard title="$25" body="Feeds a shelter dog or cat for two weeks." />
-            <InfoCard title="$100" body="Covers vaccines and a vet exam for a new arrival." />
-            <InfoCard title="$250" body="Pays for a spay or neuter surgery." />
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="sponsors">
-        <div className="container">
-          <h2 className="sectionTitle">Become a Founding Sponsor</h2>
-          <p className="lead">
-            Founding Sponsors are the businesses, families, and friends who help us open our doors. Your name will be
-            honored at the shelter forever.
-          </p>
-          <div className="grid4">
-            {TIERS.map((tier) => (
-              <div key={tier.name} className={styles.tier}>
-                <span className="badge">{tier.name}</span>
-                <span className={styles.tierPrice}>{tier.price}</span>
-                <p>{tier.perks}</p>
-              </div>
-            ))}
-          </div>
-          <div className="center">
-            <a href={`mailto:${SHELTER.email}?subject=Founding%20Sponsor`} className="btn btnNavy">
-              Become a Sponsor
-            </a>
-          </div>
-          <h3 className={styles.wallTitle}>Our Founding Sponsors</h3>
-          <div className={styles.wall}>
-            {Array.from({ length: 5 }).map((_, index) => (
-              <div key={index} className={styles.wallSlot}>
-                Your Name Here
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section sectionGray">
-        <div className={`container ${styles.other}`}>
-          <div className={styles.otherText}>
-            <h2 className="sectionTitle">Other Ways to Give</h2>
-            <h3 className={styles.otherHeading}>Mail a check</h3>
-            <p>
-              Payable to {SHELTER.name}, {SHELTER.street}, {SHELTER.cityStateZip}
-            </p>
-            <h3 className={styles.otherHeading}>Donate supplies</h3>
-            <p>Dog & cat food, cat litter, blankets, towels, toys, and cleaning supplies.</p>
-            <h3 className={styles.otherHeading}>Host a fundraiser</h3>
-            <p>Birthday drives, bake sales, and business events — we&apos;ll help!</p>
-          </div>
-          {/* Replace with the QR code image from the Givebutter campaign */}
-          <div className={`whiteCard ${styles.qr}`}>
-            <div className={styles.qrPlaceholder}>QR code</div>
-            <p className={styles.qrLabel}>Scan to donate</p>
-          </div>
-        </div>
-      </section>
-    </>
+    <section className="section" style={{ minHeight: '50vh' }}>
+      <div className="container">
+        <h1 className="sectionTitle">Donate</h1>
+        <p className="lead">This page is coming soon.</p>
+      </div>
+    </section>
   );
 }
