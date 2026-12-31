@@ -1,7 +1,7 @@
 .hero {
   background:
     linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url('/images/hero.png') center 40% / cover no-repeat;
+    var(--hero-image, url('/images/hero.png')) center 40% / cover no-repeat;
   color: var(--white);
   min-height: clamp(400px, 55vh, 560px);
   display: flex;

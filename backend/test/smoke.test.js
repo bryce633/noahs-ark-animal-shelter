@@ -440,3 +440,39 @@ test('uploading and removing a campaign photo', async () => {
 
   await api('DELETE', `/api/campaigns/${id}`, { token: adminToken });
 });
+
+test('home page photos start as the originals, and can be replaced and put back', async () => {
+  const start = await api('GET', '/api/public/site-photos');
+  assert.equal(start.status, 200);
+  assert.deepEqual(start.json.sitePhotos, { hero: null, mission: null, vision: null });
+
+  const uploadSitePhoto = (slot, token) =>
+    fetch(`${baseUrl}/api/site-photos/${slot}/photo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'image/png', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: tinyPng,
+    });
+
+  assert.equal((await uploadSitePhoto('hero')).status, 401);
+  assert.equal((await uploadSitePhoto('footer', adminToken)).status, 404);
+
+  const first = await uploadSitePhoto('hero', adminToken);
+  assert.equal(first.status, 200);
+  const firstUrl = (await first.json()).sitePhotos.hero;
+  assert.match(firstUrl, /^\/uploads\/site-hero-\d+\.png$/);
+  assert.equal((await fetch(`${baseUrl}${firstUrl}`)).status, 200);
+
+  // Replacing it deletes the old file; the other photos are left alone.
+  await new Promise((resolve) => setTimeout(resolve, 5)); // a new file name
+  const second = await uploadSitePhoto('hero', adminToken);
+  const secondUrl = (await second.json()).sitePhotos.hero;
+  assert.notEqual(secondUrl, firstUrl);
+  assert.equal((await fetch(`${baseUrl}${firstUrl}`)).status, 404);
+  const shown = await api('GET', '/api/public/site-photos');
+  assert.deepEqual(shown.json.sitePhotos, { hero: secondUrl, mission: null, vision: null });
+
+  const reset = await api('DELETE', '/api/site-photos/hero/photo', { token: adminToken });
+  assert.equal(reset.status, 200);
+  assert.equal(reset.json.sitePhotos.hero, null);
+  assert.equal((await fetch(`${baseUrl}${secondUrl}`)).status, 404);
+});

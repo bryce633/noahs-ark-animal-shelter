@@ -12,11 +12,6 @@ export function campaignImage(campaign: { photo_url: string | null }) {
   return campaign.photo_url || NO_PHOTO;
 }
 
-// Uploaded photos are served straight from the backend, not resized by Next.js.
-export function isUploadedPhoto(src: string) {
-  return src.startsWith('http') || src.startsWith('/uploads/');
-}
-
 // The campaigns shown on the website: the featured one (if any) and the rest,
 // in the admin's order. Returns null when the backend can't be reached so
 // pages can show a friendly message instead.

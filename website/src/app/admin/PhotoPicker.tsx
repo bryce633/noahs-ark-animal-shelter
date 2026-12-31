@@ -4,19 +4,23 @@ import { useEffect, useRef, useState } from 'react';
 import { MAX_PHOTO_MB, PHOTO_TYPES } from '@/lib/photoRules';
 import styles from './admin.module.css';
 
-// The photo box beside the admin animal and campaign forms. Shows the saved
-// photo, a newly chosen file (previewed before saving), or nothing. Nothing
-// is uploaded until the form is saved: the chosen file goes with the form as
-// "photo", and removing a saved photo sends "removePhoto".
+// The photo box beside the admin animal, campaign and home page photo forms.
+// Shows the saved photo, a newly chosen file (previewed before saving), or the
+// fallback. Nothing is uploaded until the form is saved: the chosen file goes
+// with the form as "photo", and removing a saved photo sends "removePhoto".
 export default function PhotoPicker({
   savedPhoto,
   fallback,
   emptyLabel = 'No photo yet — a placeholder will be shown on the website.',
+  removeLabel = 'Remove photo',
+  wide = false,
   failedMessage = '',
 }: {
   savedPhoto: string | null;
   fallback: string; // placeholder shown when there's no photo
   emptyLabel?: string; // the note under the placeholder
+  removeLabel?: string; // the button that takes the photo away
+  wide?: boolean; // a wide banner preview instead of a square
   failedMessage?: string; // shown when the last upload didn't work
 }) {
   const fileInput = useRef<HTMLInputElement>(null);
@@ -55,9 +59,13 @@ export default function PhotoPicker({
   }
 
   return (
-    <aside className={styles.preview}>
+    <aside className={wide ? `${styles.preview} ${styles.previewWide}` : styles.preview}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={styles.previewImage} src={preview || fallback} alt="Photo preview" />
+      <img
+        className={wide ? `${styles.previewImage} ${styles.previewImageWide}` : styles.previewImage}
+        src={preview || fallback}
+        alt="Photo preview"
+      />
       <p className={styles.previewLabel}>
         {chosenPreview ? 'New photo — it uploads when you save.' : preview ? 'Current photo' : emptyLabel}
       </p>
@@ -76,7 +84,7 @@ export default function PhotoPicker({
         </label>
         {preview && (
           <button type="button" className={`btn btnOutline ${styles.uploadButton}`} onClick={removePhoto}>
-            Remove photo
+            {removeLabel}
           </button>
         )}
       </div>

@@ -5,7 +5,8 @@ import Hero from '@/components/Hero';
 import { CampaignCard, EventRow } from '@/components/Cards';
 import { EVENTS } from '@/data/campaigns';
 import { GIVEBUTTER_URL, SHELTER } from '@/data/site';
-import { campaignImage, getCampaigns, isUploadedPhoto } from '@/lib/campaigns';
+import { campaignImage, getCampaigns } from '@/lib/campaigns';
+import { isUploadedPhoto } from '@/lib/photoRules';
 import styles from './campaigns.module.css';
 
 export const metadata: Metadata = { title: 'Campaigns & Events' };
@@ -30,7 +31,6 @@ export default async function CampaignsPage() {
         </section>
       )}
 
-      {featured && (
       {campaigns && !featured && campaigns.others.length === 0 && (
         <section className="section">
           <div className="container">
@@ -43,6 +43,7 @@ export default async function CampaignsPage() {
         </section>
       )}
 
+      {featured && (
         <section className="section">
           <div className="container">
             <h2 className="sectionTitle">Featured Campaign</h2>

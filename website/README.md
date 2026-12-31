@@ -47,7 +47,10 @@ The menu and footer on every page come from `src/components/Nav.tsx` and
 
 - **Contact info, Givebutter link, menu links:** `src/data/site.ts`
 - **Adoptable pets:** managed in the admin side at `/admin/animals`
-- **Campaigns, events, adoption stories:** `src/data/campaigns.ts`
+- **Campaigns:** managed in the admin side at `/admin/campaigns`
+- **Events, adoption stories:** `src/data/campaigns.ts`
+- **Home page photos (top banner, Our Mission, Our Vision):** managed in the admin side at
+  `/admin/photos`; the originals are in `public/images/`
 - **Images:** `public/images/` (logo, hero banner, dog, cat)
 - **Colors and shared styles:** `src/app/globals.css`
 

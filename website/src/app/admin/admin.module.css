@@ -226,6 +226,15 @@
   align-items: start;
 }
 
+/* Home page photos: one form per photo, the banner's preview wider. */
+.sitePhotoForm {
+  margin-bottom: 28px;
+}
+
+.sitePhotoFormWide {
+  grid-template-columns: 1fr 440px;
+}
+
 .preview {
   background: var(--white);
   border-radius: var(--radius);
@@ -241,6 +250,10 @@
   object-fit: cover;
   border-radius: 8px;
   background: var(--track);
+}
+
+.previewImageWide {
+  aspect-ratio: 16 / 7;
 }
 
 .previewLabel {
@@ -384,6 +397,14 @@
   .preview {
     position: static;
     max-width: 280px;
+  }
+
+  .previewWide {
+    max-width: 440px;
+  }
+
+  .sitePhotoFormWide {
+    grid-template-columns: 1fr;
   }
 
   .hideSmall {

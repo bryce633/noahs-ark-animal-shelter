@@ -4,14 +4,19 @@ import Hero from '@/components/Hero';
 import { InfoCard, PetCard } from '@/components/Cards';
 import { SHELTER } from '@/data/site';
 import { getAvailablePets } from '@/lib/pets';
+import { isUploadedPhoto } from '@/lib/photoRules';
+import { getSitePhotos, sitePhoto } from '@/lib/sitePhotos';
 import styles from './page.module.css';
 
 export default async function HomePage() {
-  const pets = await getAvailablePets();
+  // The banner and the Mission / Vision photos can be changed on the admin side (Photos).
+  const [pets, photos] = await Promise.all([getAvailablePets(), getSitePhotos()]);
+  const mission = sitePhoto(photos, 'mission');
+  const vision = sitePhoto(photos, 'vision');
 
   return (
     <>
-      <Hero badge="COMING SOON TO COLBY, KANSAS!" title={SHELTER.name} subtitle={SHELTER.tagline}>
+      <Hero badge="COMING SOON TO COLBY, KANSAS!" title={SHELTER.name} subtitle={SHELTER.tagline} image={photos.hero}>
         <Link href="/donate" className="btn btnBrown">
           Help Us Open
         </Link>
@@ -23,7 +28,13 @@ export default async function HomePage() {
       <section className="section">
         <div className={`container ${styles.split}`}>
           <div className={styles.photo}>
-            <Image src="/images/dog.png" alt="A smiling yellow Lab" fill sizes="(max-width: 760px) 100vw, 360px" />
+            <Image
+              src={mission.src}
+              alt={mission.alt}
+              fill
+              sizes="(max-width: 760px) 100vw, 360px"
+              unoptimized={isUploadedPhoto(mission.src)}
+            />
           </div>
           <div>
             <h2 className="sectionTitle">Our Mission</h2>
@@ -41,7 +52,13 @@ export default async function HomePage() {
       <section className="section sectionGray">
         <div className={`container ${styles.split} ${styles.reverse}`}>
           <div className={styles.photo}>
-            <Image src="/images/cat.png" alt="A calico cat" fill sizes="(max-width: 760px) 100vw, 360px" />
+            <Image
+              src={vision.src}
+              alt={vision.alt}
+              fill
+              sizes="(max-width: 760px) 100vw, 360px"
+              unoptimized={isUploadedPhoto(vision.src)}
+            />
           </div>
           <div>
             <h2 className="sectionTitle">Our Vision</h2>

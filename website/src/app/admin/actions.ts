@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { adminFetch } from '@/lib/session';
 import { MAX_PHOTO_MB, PHOTO_TYPES } from '@/lib/photoRules';
+import { SITE_PHOTO_SLOTS, type SitePhotoSlot } from '@/lib/sitePhotos';
 
 export type AnimalFormState = { error: string } | null;
 
@@ -216,4 +217,24 @@ export async function setCampaignVisible(campaignId: number, isVisible: boolean)
     body: JSON.stringify({ isVisible }),
   });
   refreshCampaignPages();
+}
+
+export type SitePhotoState = { saved: true } | { error: string } | null;
+
+// Replaces one of the home page photos (the banner, or the Our Mission / Our
+// Vision photo) with the one chosen in its PhotoPicker, or puts back the
+// website's original when the admin clicked "Use original photo".
+export async function saveSitePhoto(slot: string, formData: FormData): Promise<SitePhotoState> {
+  if (!SITE_PHOTO_SLOTS.includes(slot as SitePhotoSlot)) return { error: 'Unknown photo.' };
+
+  const photo = chosenPhoto(formData);
+  if ('error' in photo) return photo;
+  if (!photo.file && formData.get('removePhoto') !== 'on') {
+    return { error: 'Pick a new photo first (or click “Use original photo”), then click Save.' };
+  }
+
+  const uploaded = await savePhoto(`/api/site-photos/${slot}`, photo.file, formData);
+  revalidatePath('/');
+  revalidatePath('/admin', 'layout');
+  return uploaded ? { saved: true } : { error: 'The photo didn’t upload. Please try again.' };
 }

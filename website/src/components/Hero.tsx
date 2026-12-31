@@ -4,12 +4,15 @@ type HeroProps = {
   title: string;
   subtitle: string;
   badge?: string;
+  image?: string | null; // background photo; the standard banner when not set
   children?: React.ReactNode;
 };
 
-export default function Hero({ title, subtitle, badge, children }: HeroProps) {
+export default function Hero({ title, subtitle, badge, image, children }: HeroProps) {
+  const style = image ? ({ '--hero-image': `url(${JSON.stringify(image)})` } as React.CSSProperties) : undefined;
+
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} style={style}>
       <div className={`container ${styles.inner}`}>
         {badge && <span className="badge">{badge}</span>}
         <h1 className={styles.title}>{title}</h1>

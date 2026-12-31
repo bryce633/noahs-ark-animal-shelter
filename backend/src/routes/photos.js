@@ -7,7 +7,7 @@ import { parseId } from '../lib/validate.js';
 import { config } from '../config.js';
 import { db } from '../db.js';
 
-// Animal and campaign photos uploaded from the website's admin side. Files are
+// Animal, campaign and home page photos uploaded from the website's admin side. Files are
 // saved in config.uploadsDir (data/uploads by default) and served publicly at
 // /uploads/<file>; the record's photo_url stores that /uploads/... path.
 export const photosRouter = new Router();

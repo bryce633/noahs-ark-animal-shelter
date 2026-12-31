@@ -58,6 +58,8 @@ backend isn't running.
 - Campaigns are added and edited under **Campaigns** in the admin side. Shown campaigns
   appear on the Campaigns page, and the **featured** one is shown large at the top and
   is the Donate page headline (`GET /api/public/campaigns`).
+- The home page's top banner and its Our Mission / Our Vision photos can be replaced under
+  **Photos** in the admin side (`GET /api/public/site-photos`).
 - Everything under `/admin` requires the admin login; the public site never links to it.
 - More detail: [`website/README.md`](website/README.md) and [`backend/README.md`](backend/README.md).
 

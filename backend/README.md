@@ -150,6 +150,7 @@ All request/response bodies are JSON. Dates are `YYYY-MM-DD` strings.
 | GET/PATCH | `/api/campaigns/:id` | Featuring a campaign un-features the others. |
 | DELETE | `/api/campaigns/:id` | Admin only. |
 | POST/DELETE | `/api/campaigns/:id/photo` | Upload (raw image body) or remove the campaign's photo. |
+| POST/DELETE | `/api/site-photos/:slot/photo` | Replace (raw image body) a home page photo, or go back to the original. `slot` is `hero`, `mission` or `vision`. |
 
 ### Public (for the website — no auth)
 | Method | Path | Notes |
@@ -157,6 +158,7 @@ All request/response bodies are JSON. Dates are `YYYY-MM-DD` strings.
 | GET | `/api/public/animals?species=` | Only `AVAILABLE` animals, only public-safe fields (no microchip, medical, foster, or adopter info). |
 | GET | `/api/public/animals/:id` | 404 unless the animal is `AVAILABLE`. |
 | GET | `/api/public/campaigns` | Visible campaigns in display order; `is_featured` marks the one shown large. |
+| GET | `/api/public/site-photos` | The home page photos (`hero`, `mission`, `vision`): an `/uploads/...` path, or `null` for the website's original. |
 
 ## A note on `node:sqlite`
 
