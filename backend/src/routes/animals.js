@@ -206,7 +206,7 @@ animalsRouter.delete('/api/animals/:id', requireAuth, requireAdmin, async (req, 
   const animal = getAnimalOr404(id);
   db.prepare('DELETE FROM animals WHERE id = ?').run(id);
   removeUploadedPhoto(animal.photo_url);
-  ctx.sendJson(204, undefined);
+  ctx.sendJson(200, { deleted: true });
 });
 
 // ---- Intake records ----

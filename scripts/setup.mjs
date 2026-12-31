@@ -5,7 +5,7 @@
 //  1. Checks the Node.js version (the backend needs Node 22.5+ for node:sqlite).
 //  2. Installs packages for the website and backend if they're missing.
 //  3. Creates backend/.env from backend/.env.example.
-//  4. Creates the local database with a starter admin account and sample animals.
+//  4. Creates the local database with a starter admin account.
 
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, readFileSync } from 'node:fs';
@@ -63,6 +63,6 @@ const env = readFileSync(envFile, 'utf8');
 const dbSetting = env.match(/^\s*DATABASE_PATH\s*=\s*(.+)\s*$/m)?.[1]?.replace(/^['"]|['"]$/g, '');
 const dbPath = path.resolve(backend, dbSetting || './data/shelter.sqlite');
 if (!existsSync(dbPath)) {
-  log('Creating the local database with a starter admin account and sample animals...');
+  log('Creating the local database with a starter admin account...');
   run(process.execPath, ['scripts/seed.js'], backend);
 }

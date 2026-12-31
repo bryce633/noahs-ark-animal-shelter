@@ -212,6 +212,22 @@ test('a non-admin cannot delete an animal', async () => {
   assert.equal(status, 403);
 });
 
+test('an admin can delete an animal, and its photo is removed too', async () => {
+  const created = await api('POST', '/api/animals', {
+    token: adminToken,
+    body: { name: 'Temporary', species: 'DOG', status: 'AVAILABLE' },
+  });
+  const id = created.json.animal.id;
+  const uploaded = await upload(id, tinyPng, 'image/png', adminToken);
+  const photoUrl = uploaded.json.animal.photo_url;
+
+  const deleted = await api('DELETE', `/api/animals/${id}`, { token: adminToken });
+  assert.equal(deleted.status, 200);
+  assert.equal(deleted.json.deleted, true);
+  assert.equal((await api('GET', `/api/animals/${id}`, { token: adminToken })).status, 404);
+  assert.equal((await fetch(`${baseUrl}${photoUrl}`)).status, 404);
+});
+
 test('the public animals route lists only available animals, without login or private fields', async () => {
   const available = await api('POST', '/api/animals', {
     token: adminToken,
@@ -352,15 +368,10 @@ test('the fee schedule starts with placeholder prices and can be updated by the 
   assert.equal(badAges.status, 422);
 });
 
-test('a new database starts with the starter campaigns, one of them featured', async () => {
+test('a new database starts with no campaigns', async () => {
   const { status, json } = await api('GET', '/api/public/campaigns');
   assert.equal(status, 200);
-  assert.deepEqual(
-    json.campaigns.map((c) => c.title),
-    ["Help Noah's Ark Open Its Doors!", 'Kennel Fund', 'Cat Room Fund', 'Spay & Neuter Fund']
-  );
-  assert.equal(json.campaigns.filter((c) => c.is_featured === 1).length, 1);
-  assert.equal(json.campaigns[0].is_visible, undefined); // admin-only fields stay private
+  assert.deepEqual(json.campaigns, []);
 });
 
 test('the admin can add, feature, hide, edit and delete campaigns', async () => {

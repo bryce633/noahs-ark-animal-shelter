@@ -31,6 +31,18 @@ export default async function CampaignsPage() {
       )}
 
       {featured && (
+      {campaigns && !featured && campaigns.others.length === 0 && (
+        <section className="section">
+          <div className="container">
+            <h2 className="sectionTitle">Fundraising Campaigns</h2>
+            <p className="lead">
+              Our fundraising campaigns will be posted here soon — check back! You can give anytime on our{' '}
+              <Link href="/donate">Donate page</Link>.
+            </p>
+          </div>
+        </section>
+      )}
+
         <section className="section">
           <div className="container">
             <h2 className="sectionTitle">Featured Campaign</h2>

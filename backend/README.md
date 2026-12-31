@@ -24,7 +24,7 @@ can break later.)
 # 1. Copy the example environment file and adjust if you want
 cp .env.example .env
 
-# 2. Create the database and a first admin user + sample data
+# 2. Create the database and a first admin user
 npm run seed
 
 # 3. Start the server
@@ -38,9 +38,9 @@ The SQLite database file is created automatically at `data/shelter.sqlite`
 The seed script creates an admin account using `ADMIN_USERNAME` /
 `ADMIN_PASSWORD` from your `.env` (defaults to `admin` / `change-me-now`
 if you don't set them — **change this before using it for anything
-real**). It also adds sample animals (Colby, Luna, and two Available pets) so
-there's something to look at right away. It's safe to re-run; it skips
-anything that already exists.
+real**). It doesn't add any animals; add the shelter's pets on the
+website's admin side. It's safe to re-run; it skips the admin account if it
+already exists.
 
 For development with auto-restart on file changes:
 
@@ -197,6 +197,6 @@ src/
   lib/            auth (hashing/tokens), HTTP helpers, validation helpers
   middleware/     requireAuth, requireAdmin
   routes/         one file per resource
-scripts/seed.js   creates the first admin + sample data
+scripts/seed.js   creates the first admin user
 test/             end-to-end smoke tests (node --test)
 ```
