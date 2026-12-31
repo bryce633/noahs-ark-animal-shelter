@@ -4,6 +4,7 @@ import type { Campaign } from '@/lib/backend';
 import { NO_PHOTO } from '@/lib/photoRules';
 import { setCampaignVisible } from '../actions';
 import styles from '../admin.module.css';
+import DeleteCampaignButton from './DeleteCampaignButton';
 
 export const metadata = { title: 'Campaigns' };
 
@@ -81,6 +82,7 @@ export default async function AdminCampaignsPage({
                     <Link href={`/admin/campaigns/${campaign.id}`} className={`btn btnNavy ${styles.smallBtn}`}>
                       Edit
                     </Link>
+                    <DeleteCampaignButton id={campaign.id} title={campaign.title} />
                   </div>
                 </td>
               </tr>
